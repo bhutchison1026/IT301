@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts </title>
+
+    <style>
+       body {
+          background-color: #f0f2f5;
+          font-family: Helvetica, Arial, sans-serif;
+       }
+
+       form {
+          min-height: 180px;
+       }
+
+       article, form {
+          background-color: #ffffff;
+          border-radius: 8px;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+          padding: 12px 16px;
+          margin-bottom: 16px;
+          max-width: 680px;
+          margin-left: auto;
+          margin-right: auto;
+       }
+
+       h2 {
+          color: #050505;
+          font-size: 0.9375rem;
+          font-weight: 600;
+          margin: 0 0 4px 0;
+       }
+
+       p {
+          color: #050505;
+          font-size: 0.9375rem;
+          line-height: 1.3333;
+          margin: 8px 0 0 0;
+       }
+    </style>
+</head>
+
+<body>
+<h1> Welcome to my Posts page! </h1>
+
+    <form action="#">
+
+        <label for="userID">Select User:</label>
+        <select id="userID">
+            <option value="">--Please choose an option--</option>
+            <option value="1">User 1</option>
+            <option value="2">User 2</option>
+            <option value="3">User 3</option>
+            <option value="4">User 4</option>
+            <option value="5">User 5</option>
+            <option value="6">User 6</option>
+            <option value="7">User 7</option>
+        </select>
+
+        <button type="button" id="filterBtn">Filter</button>
+
+        <br><br>
+
+        <label for="displayUserID">Enter User ID:</label>
+        <input type="number" id="displayUserID" min="1" max="10">
+
+        <button type="button" id="displayUserBtn">Display User Posts</button>
+
+        <br><br>
+
+        <label for="postID">Enter Post ID:</label>
+        <input type="number" id="postID" min="1" max="100">
+
+        <button type="button" id="findBtn">Find</button>
+
+    </form>
+
+    <script>
+        const body = document.createElement("body");
+        const filterBtn = document.getElementById("filterBtn");
+        const displayUserBtn = document.getElementById("displayUserBtn");
+        const findBtn = document.getElementById("findBtn");
+        
+        const getPosts = async() => {
+            let posts = await fetch ("https://jsonplaceholder.typicode.com/posts");
+            posts = await posts.json();
+            try{
+                renderPosts(posts);
+            } catch(reason) {
+                console.log(reason);
+            }
+
+            function renderPosts(posts) {
+                for (let post of posts){
+                    const article = document.createElement("article");
+                    const title = document.createElement("h2");
+                    const pBody = document.createElement("p");
+                    const userID = document.createElement("p");
+                    const postID = document.createElement("p");
+                    
+                    document.body.appendChild(article);
+                    article.appendChild(title);
+                    article.appendChild(pBody);
+                    article.appendChild(userID);
+                    article.appendChild(postID);
+
+                    title.textContent = post.title;
+                    pBody.textContent = post.body;
+                    userID.textContent = `User ID: ${post.userId}`;
+                    postID.textContent = `Post ID: ${post.id}`;
+                };
+            };
+
+            function clearPosts() {
+                document.querySelectorAll('article').forEach((article) => {article.remove();});
+            };
+
+            function filterConsolePosts(posts) {
+                let filterInput = document.getElementById("userID").value;
+                let filteredPosts = posts.filter((post) => {
+                    return post.userId == filterInput;
+                });
+                console.table(filteredPosts);
+            };
+
+            function displayUserPosts(posts) {
+                let filterInput = document.getElementById("displayUserID").value;
+                let filteredPosts = posts.filter((post) => {
+                    return post.userId == filterInput;
+                });
+                renderPosts(filteredPosts);
+            };
+
+            function filterPostID(posts) {
+                let filterInput = document.getElementById("postID").value;
+                let filteredPosts = posts.filter((post) => {
+                    return post.id == filterInput;
+                });
+                console.table(filteredPosts);
+                if (filteredPosts.length == 0) {
+                    alert("No post found!")
+                }
+                renderPosts(filteredPosts);
+            };
+            
+            filterBtn.addEventListener("click", () => {
+                filterConsolePosts(posts);
+            });
+
+            displayUserBtn.addEventListener("click", () => {
+                clearPosts();
+                displayUserPosts(posts);
+            });
+
+            findBtn.addEventListener("click", () => {
+                clearPosts();
+                filterPostID(posts);
+            });
+
+
+        }
+        getPosts();
+        
+    </script>
+</body>
+</html>
