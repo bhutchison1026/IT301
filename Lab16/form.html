@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input, button{
+            margin: 5px;
+        }
+        .correct {
+            color: green;
+        }
+        .wrong {
+            color: red;
+        }
+        ul{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <!-- <label for="name">Name</label> -->
+        <input id="name" type="text" placeholder="Name" required="true"> 
+        <br>
+        <!-- <label for="email">Email</label> -->
+        <input id="email" type="email" placeholder="Email" required="true">
+        <br>
+        <!-- <label for="password">Password</label> -->
+        <input id="password" type="password" placeholder="Password" required="true">
+        <br>
+        <ul id="list">
+            <li id="rule1">At least 6 characters</li>
+            <li id="rule2">Must include a special character (!@#$...)</li>
+            <li id="rule3">Must include an uppercase letter (A-Z)</li>
+        </ul>
+        <button id="submit" type="submit">Submit</button>
+    </form>
+</body>
+<script>
+    const submit = document.getElementById('submit');
+    const password = document.getElementById('password');
+    const list = document.getElementById('list');
+    const rule1 = document.getElementById('rule1');
+    const rule2 = document.getElementById('rule2');
+    const rule3 = document.getElementById('rule3');
+    const p = document.createElement('p');
+    
+    let pwLength = false;
+    let pwSpecial = false;
+    let pwCaps = false;
+    password.addEventListener('input', ()=>{
+
+        list.style.display = 'block';        
+
+        if (password.value.length >= 6) {
+            pwLength = true;
+        } else {
+            pwLength = false;
+        };
+        
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(password.value)) {
+            pwSpecial = true;
+        } else {
+            pwSpecial = false;
+        };
+        
+        if (/[A-Z]/.test(password.value)) {
+            pwCaps = true;
+        } else {
+            pwCaps = false;
+        };
+        rule1.classList.toggle('correct', pwLength);
+        rule1.classList.toggle('wrong', !pwLength);
+        rule2.classList.toggle('correct', pwSpecial);
+        rule2.classList.toggle('wrong', !pwSpecial);
+        rule3.classList.toggle('correct', pwCaps);
+        rule3.classList.toggle('wrong', !pwCaps);
+    });
+
+    submit.addEventListener('click', (event)=>{
+        if (pwLength && pwSpecial && pwCaps){
+            event.preventDefault();
+            window.location.href = "success.html";
+        }
+    });
+</script>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geusiing Game</title>
+    <style>
+        .correct {
+            color:green;
+        }
+        .wrong{
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to my Fun Game</h1>
+    <form action="#">
+        <label for="answer">Guess a number: </label>
+        <input type="number" id="answer">
+    </form>
+    <p id="result"></p>
+    
+    <script>
+        const myNumber = Math.floor(Math.random()*10+1);
+        let answer = document.getElementById("answer");
+        let result = document.getElementById("result");
+        console.log(myNumber);
+
+        // document.querySelector('form').addEventListener('submit', (event)=>{
+        //     event.preventDefault();
+        //     console.log('form submitted successfully')
+        // })
+
+        answer.addEventListener('input', ()=>{
+            const isCorrect = answer.value == myNumber;
+
+            result.classList.toggle('correct', isCorrect);
+            result.classList.toggle('wrong', !isCorrect);
+            result.textContent = isCorrect? 'Correct Answer': 'Wrong... try again';
+        });
+    </script>
+
+    <!-- <script>
+        const myNumber = Math.floor(Math.random()*10+1);
+        let answer = document.getElementById("answer");
+        let result = document.getElementById("result");
+        console.log(myNumber);
+        answer.addEventListener('input', ()=>{
+            if (answer.value == myNumber){
+                result.classList.remove('wrong');
+                result.classList.add('correct');
+                result.textContent = "Success!";
+            } else {
+                result.classList.remove('correct');
+                result.classList.add('wrong');
+                result.textContent = "Try again...";
+            }
+        });
+    </script> -->
+</body>
+</html>
