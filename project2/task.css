@@ -1,11 +1,11 @@
 .gochi-hand-regular {
-  font-family: "Gochi Hand", cursive;
-  font-weight: 400;
-  font-style: normal;
-  color: #3a76cc;
+    font-family: "Gochi Hand", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: #3a76cc;
 }
 
-html{
+html {
     font-size: 10px;
 }
 
@@ -16,7 +16,7 @@ body {
     justify-content: center;
 }
 
-h1{
+h1 {
     font-size: 4em;
 }
 
@@ -27,72 +27,88 @@ h1{
     margin: 20px;
 }
 
-.button{
+.button {
     border: 2.5px solid #3a76cc;
     border-radius: 4px;
     background-color: #ffdce5;
     height: 50px;
     width: 150px;
-    font-size:2.5em;
+    font-size: 2.5em;
 }
 
-#right{
-    display:flex;
+#right {
+    display: flex;
     width: 60vw;
-    justify-content:flex-end;
+    justify-content: flex-end;
 }
-#left{
+
+#left {
     width: 40vw;
 }
+
 #options {
     display: flex;
     align-items: center;
     flex-direction: column;
 }
-#buttonOptions{
-    position:relative;
+
+#buttonOptions {
+    position: relative;
 }
 
 #buttonOptions img {
-  width: 100%;
-  height: auto;
+    width: 100%;
+    height: auto;
 }
+
 #buttonOptions #filter {
-  position: absolute;
-  width: 75%;
-  top: 30%;
-  left: 45%;
-  transform: translate(-50%, -50%);
-  /* -ms-transform: translate(-50%, -50%); */
-  padding: 12px 24px;
-  cursor: pointer;
+    position: absolute;
+    width: 75%;
+    top: 30%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    /* -ms-transform: translate(-50%, -50%); */
+    padding: 12px 24px;
+    cursor: pointer;
 }
+
 #buttonOptions #add {
-  position: absolute;
-  width: 75%;
-  top: 55%;
-  left: 45%;
-  transform: translate(-50%, -50%);
-  /* -ms-transform: translate(-50%, -50%); */
-  padding: 12px 24px;
-  cursor: pointer;
+    position: absolute;
+    width: 75%;
+    top: 55%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    /* -ms-transform: translate(-50%, -50%); */
+    padding: 12px 24px;
+    cursor: pointer;
 }
+
 #buttonOptions #delete {
-  position: absolute;
-  width: 75%;
-  top: 80%;
-  left: 45%;
-  transform: translate(-50%, -50%);
-  /* -ms-transform: translate(-50%, -50%); */
-  padding: 12px 24px;
-  cursor: pointer;
+    position: absolute;
+    width: 75%;
+    top: 80%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    /* -ms-transform: translate(-50%, -50%); */
+    padding: 12px 24px;
+    cursor: pointer;
 }
 
 #buttonOptions .button:hover {
-  background-color: #3a76cc;
-  color: #ffdce5;
+    background-color: #3a76cc;
+    color: #ffdce5;
 }
 
-@media screen and (max-width: 950px) {
-
+#optionsTitle {
+    color:#ffdce5;
+    font-size: 3em;
+    position: absolute;
+    top: 3%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    /* -ms-transform: translate(-50%, -50%); */
+    padding: 12px 24px;
+    cursor: pointer;    
 }
+
+@media screen and (max-width: 950px) {}
