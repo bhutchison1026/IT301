@@ -36,12 +36,6 @@ h1 {
     font-size: 2.5em;
 }
 
-#right {
-    display: flex;
-    width: 60vw;
-    justify-content: flex-end;
-}
-
 #left {
     width: 40vw;
 }
@@ -67,7 +61,6 @@ h1 {
     top: 30%;
     left: 45%;
     transform: translate(-50%, -50%);
-    /* -ms-transform: translate(-50%, -50%); */
     padding: 12px 24px;
     cursor: pointer;
 }
@@ -78,7 +71,6 @@ h1 {
     top: 55%;
     left: 45%;
     transform: translate(-50%, -50%);
-    /* -ms-transform: translate(-50%, -50%); */
     padding: 12px 24px;
     cursor: pointer;
 }
@@ -89,7 +81,6 @@ h1 {
     top: 80%;
     left: 45%;
     transform: translate(-50%, -50%);
-    /* -ms-transform: translate(-50%, -50%); */
     padding: 12px 24px;
     cursor: pointer;
 }
@@ -100,15 +91,71 @@ h1 {
 }
 
 #optionsTitle {
-    color:#ffdce5;
+    color: #ffdce5;
     font-size: 3em;
     position: absolute;
     top: 3%;
     left: 45%;
     transform: translate(-50%, -50%);
-    /* -ms-transform: translate(-50%, -50%); */
     padding: 12px 24px;
-    cursor: pointer;    
+    cursor: pointer;
 }
+
+#right {
+    display: flex;
+    width: 60vw;
+    justify-content: flex-end;
+    position: relative;
+}
+
+#right img {
+    width: 100%;
+    height: auto;
+}
+
+.scroll-container {
+    height: 84vh;
+    width: 80%;
+    overflow-y: auto;
+    padding: 10px;
+    position: absolute;
+    top: 53%;
+    left: 55.5%;
+    transform: translate(-50%, -50%);
+    padding: 12px 24px;
+}
+
+.task {
+    display: flex;
+    width: 100%;
+    border: 2.5px solid #3a76cc;
+    border-radius: 4px;
+    margin:5px;
+}
+.taskName {
+    font-size: 3em;
+    width: 50%;
+    text-align: center;
+    border-right: 2.5px solid #3a76cc;
+    margin: 0.5px;
+}
+
+.task p {
+    margin: 0px;
+}
+
+.dueDate {
+    font-size: 3em;
+    width: 40%;
+    text-align: center;
+    border-right: 2.5px solid #3a76cc;
+    margin: 0.5px;
+}
+.priority {
+    font-size: 3em;
+    width: 10%;
+    text-align: center;
+}
+
 
 @media screen and (max-width: 950px) {}
