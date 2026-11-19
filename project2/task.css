@@ -40,6 +40,46 @@ h1 {
     width: 40vw;
 }
 
+#search {
+    position: relative;
+    width: 85%; 
+    margin-left: 8px;
+}
+
+#search img {
+    width: 100%;
+}
+
+#searchBar{
+    position: absolute;
+    width: 68%;
+    top: 45%;
+    left: 43%;
+    transform: translate(-50%, -50%);
+    padding: 5px 24px;
+    cursor: pointer;
+    background-color: #ffdce5;
+    border: #ffdce5;
+    font-size: 2em;
+    font-weight:300;
+}
+#searchBar:focus {
+  outline: none;
+}
+#searchButton {
+    position: absolute;
+    background-color: transparent;
+    width: 15%;
+    height: 80%;
+    top: 50%;
+    right: -6.5%;
+    transform: translate(-50%, -50%);
+    padding: 5px 24px;
+    cursor: pointer;
+    border: transparent
+}
+
+
 #options {
     display: flex;
     align-items: center;
@@ -48,6 +88,8 @@ h1 {
 
 #buttonOptions {
     position: relative;
+    display: flex;
+    justify-content: center;
 }
 
 #buttonOptions img {
@@ -59,7 +101,7 @@ h1 {
     position: absolute;
     width: 75%;
     top: 30%;
-    left: 45%;
+    left: 50%;
     transform: translate(-50%, -50%);
     padding: 12px 24px;
     cursor: pointer;
@@ -69,7 +111,7 @@ h1 {
     position: absolute;
     width: 75%;
     top: 55%;
-    left: 45%;
+    left: 50%;
     transform: translate(-50%, -50%);
     padding: 12px 24px;
     cursor: pointer;
@@ -79,7 +121,7 @@ h1 {
     position: absolute;
     width: 75%;
     top: 80%;
-    left: 45%;
+    left: 50%;
     transform: translate(-50%, -50%);
     padding: 12px 24px;
     cursor: pointer;
@@ -98,7 +140,6 @@ h1 {
     left: 45%;
     transform: translate(-50%, -50%);
     padding: 12px 24px;
-    cursor: pointer;
 }
 
 #right {
@@ -125,19 +166,35 @@ h1 {
     padding: 12px 24px;
 }
 
+#taskTitle {
+    color: #ffdce5  ;
+    font-size: 3em;
+    position: absolute;
+    top: 1%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    padding: 12px 24px;
+}
+
 .task {
     display: flex;
-    width: 100%;
+    width: 97%;
     border: 2.5px solid #3a76cc;
     border-radius: 4px;
-    margin:5px;
+    margin-bottom: 20px;
+    cursor: pointer;
 }
+
 .taskName {
     font-size: 3em;
     width: 50%;
     text-align: center;
     border-right: 2.5px solid #3a76cc;
-    margin: 0.5px;
+}
+
+.task .taskName:hover {
+    background-color: #3a76cc;
+    color: #ffdce5;
 }
 
 .task p {
@@ -151,6 +208,7 @@ h1 {
     border-right: 2.5px solid #3a76cc;
     margin: 0.5px;
 }
+
 .priority {
     font-size: 3em;
     width: 10%;
