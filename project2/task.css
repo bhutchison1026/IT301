@@ -2,6 +2,7 @@
   font-family: "Gochi Hand", cursive;
   font-weight: 400;
   font-style: normal;
+  color: #3a76cc;
 }
 
 html{
@@ -9,13 +10,14 @@ html{
 }
 
 body {
+    display: flex;
+    height: 100vh;
     background-color: #ffdce5;
+    justify-content: center;
 }
 
 h1{
-    font-style: "Gochi Hand";
-    color: #3a76cc;
-    font-size: 5em;
+    font-size: 4em;
 }
 
 #title {
@@ -23,4 +25,31 @@ h1{
     align-items: center;
     gap: 20px;
     margin: 20px;
+}
+
+.button{
+    border: 2.5px solid #3a76cc;
+    border-radius: 4px;
+    background-color: #ffdce5;
+    height: 50px;
+    width: 150px;
+    font-size:2.5em;
+}
+
+#right{
+    display:flex;
+    width: 60vw;
+    justify-content:flex-end;
+}
+#left{
+    width: 40vw;
+}
+#options {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+@media screen and (max-width: 950px) {
+
 }
