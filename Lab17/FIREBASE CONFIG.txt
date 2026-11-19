@@ -1,0 +1,10 @@
+FIREBASE CONFIG
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBgzXaLzw_albXg9migKK4V4XJFGsPwhzY",
+  authDomain: "studentdatabase-a3914.firebaseapp.com",
+  projectId: "studentdatabase-a3914",
+  storageBucket: "studentdatabase-a3914.firebasestorage.app",
+  messagingSenderId: "249789989289",
+  appId: "1:249789989289:web:bf726af4c1c084c59504b8"
+};
