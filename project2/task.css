@@ -1,0 +1,26 @@
+.gochi-hand-regular {
+  font-family: "Gochi Hand", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html{
+    font-size: 10px;
+}
+
+body {
+    background-color: #ffdce5;
+}
+
+h1{
+    font-style: "Gochi Hand";
+    color: #3a76cc;
+    font-size: 5em;
+}
+
+#title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px;
+}
