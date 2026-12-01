@@ -4,49 +4,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student</title>
+    <title>Document</title>
 </head>
 
 <body>
-    <h1>Welcome!</h1>
-    <p id="gradeText">Loading...</p>
+    <h2 id="studentName"></h2>
+    <p>Grade: <span id="studentGrade"></span></p>
 
-    <!--Firebase Libraries-->
+    <h3>Test Your Input</h3>
+    <textarea id="studentInput" rows="3" cols="50" placeholder="Enter something here"></textarea>
+    <button id="showInput">Display Input</button>
+    <div id="output"></div>
+
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-
-    <script>
-
-        // Firebase configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyBgzXaLzw_albXg9migKK4V4XJFGsPwhzY",
-            authDomain: "studentdatabase-a3914.firebaseapp.com",
-            projectId: "studentdatabase-a3914",
-            storageBucket: "studentdatabase-a3914.firebasestorage.app",
-            messagingSenderId: "249789989289",
-            appId: "1:249789989289:web:bf726af4c1c084c59504b8"
-        };
-
-        // Connect to Firebase
-        firebase.initializeApp(firebaseConfig);
-
-        // Connect to Firestore
-        const db = firebase.firestore();
-        const auth = firebase.auth();
-
-        const gradeText = document.getElementById("gradeText");
-
-        auth.onAuthStateChanged(async function (user) {
-            if (user === null) {
-                window.location.href = "login.html";
-                return;
-            }
-            const snapshot = await db.collection("students")
-                .doc(user.uid).get();
-            gradeText.textContent = "Grade: " + snapshot.data().grade;
-        });
-    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </body>
+<script>
+    // Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyBgzXaLzw_albXg9migKK4V4XJFGsPwhzY",
+        authDomain: "studentdatabase-a3914.firebaseapp.com",
+        projectId: "studentdatabase-a3914",
+        storageBucket: "studentdatabase-a3914.firebasestorage.app",
+        messagingSenderId: "249789989289",
+        appId: "1:249789989289:web:bf726af4c1c084c59504b8"
+    };
+
+    // Connect to Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Connect to Authentication and Firestore
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(async function (user) {
+
+        if (user === null) {
+            window.location.href = "signin.html";
+            return;
+        }
+
+        try {
+            const snapshot = await db.collection("students")
+                .doc(user.uid)
+                .get();
+
+            if (snapshot.exists) {
+                document.getElementById("studentName")
+                    .textContent = snapshot.data().name;
+
+                document.getElementById("studentGrade")
+                    .textContent = snapshot.data().grade;
+            } else {
+                console.log("Student record not found.");
+            }
+
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    document.getElementById("showInput").addEventListener("click", function () {
+        const input = document.getElementById("studentInput").value;
+        document.getElementById("output").textContent = input;
+    });
+</script>
 
 </html>
