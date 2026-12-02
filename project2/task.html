@@ -38,99 +38,152 @@
     <div id="right">
         <img src="images/tasksBorder.png" alt="task list border design" style="width: 90%">
         <p id="taskTitle" class="gochi-hand-regular">Tasks</p>
-        <div id="tasks" class="scroll-container">
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-           <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-            <div class="task">
-                <div class="taskName gochi-hand-regular"><p>Task Name</p></div>
-                <div class="dueDate gochi-hand-regular"><p>Due Date</p></div>
-                <div class="priority gochi-hand-regular"><p>!!!</p></div>
-            </div>
-        </div>
+        <div id="tasks" class="scroll-container"></div>
     </div>
+    
+    <div id="addPopup">
+        <div id="popupHeader">
+            <h2 class="gochi-hand-regular">Add a Task</h2>
+            <button id="closeButton" class="gochi-hand-regular button">X</button>
+        </div>
+        <form>
+            <label for="taskNameInput" class="gochi-hand-regular">Task Name</label>
+            <input type="text" id="taskNameInput" class="gochi-hand-regular">
+            <br><br>
+            <label for="dueDateInput" class="gochi-hand-regular">Due Date</label>
+            <input type="text" id="dueDateInput" class="gochi-hand-regular">
+            <br><br>
+
+            <label for="priorityInput" class="gochi-hand-regular">Priority</label>
+            <br>
+            <div id="priorityTypes">
+                <input type="radio" id="priority!" name="priorityInput" value="!">
+                <label for="priority!" class="gochi-hand-regular">!</label>
+                <br>
+                <input type="radio" id="priority!!" name="priorityInput" value="!!">
+                <label for="priorityInput" class="gochi-hand-regular">!!</label>
+                <br>
+                <input type="radio" id="priority!!!" name="priorityInput" value="!!!">
+                <label for="priorityInput" class="gochi-hand-regular">!!!</label>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </body>
 
+<script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDHbiTk3EmhEiK8KDZTBI2-wP0nSz0QNwc",
+        authDomain: "it301-taskmanag.firebaseapp.com",
+        projectId: "it301-taskmanag",
+        storageBucket: "it301-taskmanag.firebasestorage.app",
+        messagingSenderId: "507196510240",
+        appId: "1:507196510240:web:7c22fbc3c0009be9636c45"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+
+    // Connect to Firestore
+    const db = firebase.firestore();
+
+    //HTML Elements
+
+    const tasksContainer = document.getElementById("tasks");
+
+    function renderTask(doc) {
+        const data = doc.data();
+
+        const taskDiv = document.createElement("div");
+        taskDiv.className = "task";
+        taskDiv.dataset.id = doc.id;
+
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "taskName gochi-hand-regular";
+        const nameP = document.createElement("p");
+        nameP.textContent = data.taskName || "";
+        nameDiv.appendChild(nameP);
+
+        const dateDiv = document.createElement("div");
+        dateDiv.className = "dueDate gochi-hand-regular";
+        const dateP = document.createElement("p");
+        dateP.textContent = data.dueDate || "";
+        dateDiv.appendChild(dateP);
+
+        const prioDiv = document.createElement("div");
+        prioDiv.className = "priority gochi-hand-regular";
+        const prioP = document.createElement("p");
+        prioP.textContent = data.priority || "";
+        prioDiv.appendChild(prioP);
+
+        taskDiv.append(nameDiv, dateDiv, prioDiv);
+        tasksContainer.appendChild(taskDiv);
+    }
+
+    function listenToTasks() {
+        db.collection("tasks").onSnapshot(
+            (snapshot) => {
+                tasksContainer.innerHTML = "";
+                snapshot.forEach((doc) => {
+                    renderTask(doc);
+                });
+            },
+            (error) => {
+                console.error("Error listening to tasks:", error);
+            }
+        );
+    }
+
+    listenToTasks();
+
+    const add = document.getElementById("add");
+    const del = document.getElementById("delete");
+    const filter = document.getElementById("filter");
+    const addPopup = document.getElementById("addPopup");
+    const closeButton = document.getElementById("closeButton");
+
+    add.addEventListener("click", async () => {
+        addPopup.style.display = "flex";
+    });
+
+    closeButton.addEventListener("click", async () => {
+        addPopup.style.display = "none";
+    })
+
+    
+
+    del.addEventListener("click", async () => {
+        try {
+            del.style.backgroundColor("red");
+        } catch (error) {
+            alert("'Delete Task' failed.");
+        }
+    });
+
+    filter.addEventListener("click", async () => {
+        try {
+
+        } catch (error) {
+            alert("'Filter Tasks' failed.");
+        }
+    });
+
+</script>
+
 </html>
+<!-- 
+try {
+            const docRef = await db.collection("tasks").add({
+                taskName: "Placeholder Task 1",
+                dueDate: "2026-12-10",
+                priority: "!!!"
+            });
+            console.log("Saved doc ID:", docRef.id);
+            // alert("Your data saved successfully");
+        } catch (error) {
+            console.error("Firebase error:", error);
+            alert("Could not save your data.");
+        } -->

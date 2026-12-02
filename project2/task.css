@@ -223,6 +223,63 @@ h1 {
     text-align: center;
 }
 
+#addPopup{
+    display: none;
+    background-color: #ffdce5;
+    /* display: flex; */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position:absolute;
+    border:#3a76cc solid 10px;
+    border-radius: 10px;
+    height: 400px;
+    width: 600px;
+}
+
+#addPopup > form{
+    font-size: 3em;
+}
+
+#addPopup > form > input {
+    border: #3a76cc solid 2px;
+    background-color: transparent;
+    border-radius: 3px;
+    height: 25px;
+    width: 250px;
+}
+
+#addPopup > input{
+    height: 200px;
+}
+
+#priorityTypes{
+    margin-left: 40px;
+}
+
+#popupHeader {
+    display: flex;
+    width: 90%;
+    justify-content: space-between;
+    font-size: 3rem;
+}
+
+#popupHeader > h2 {
+    margin: 5px;
+}
+
+#closeButton{
+    width: 50px;
+    font-size: 1.5em;
+}
+
+#closeButton:hover{
+    background-color: #3a76cc;
+    color: #ffdce5;
+    cursor: pointer;
+}
+
+
 
 @media screen and (max-width: 950px) {
     
