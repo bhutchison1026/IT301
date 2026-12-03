@@ -104,7 +104,7 @@ h1 {
     height: auto;
 }
 
-#buttonOptions #filter {
+#buttonOptions #sort {
     position: absolute;
     width: 75%;
     top: 30%;
@@ -237,11 +237,11 @@ h1 {
     width: 600px;
 }
 
-#addPopup > form{
+#addPopup, #loginPopup > form{
     font-size: 3em;
 }
 
-#addPopup > form > input {
+#addPopup, #loginPopup > form > input {
     border: #3a76cc solid 2px;
     background-color: transparent;
     border-radius: 3px;
@@ -279,14 +279,14 @@ h1 {
     cursor: pointer;
 }
 
-#submitTask {
+#submitTask, #login {
     font-size: 1em;
     position: absolute;
     right: 10px;
     bottom: 10px;
 }
 
-#submitTask:hover{
+#submitTask:hover, #login:hover{
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
@@ -300,6 +300,24 @@ h1 {
 #tasks.delete-mode .task:hover {
     border-color: #c92a2a;
     background-color: #ffe3e3;
+}
+
+#loginPopup{
+    display: flex;
+    background-color: #ffdce5;
+    /* display: flex; */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position:absolute;
+    border:#3a76cc solid 10px;
+    border-radius: 10px;
+    height: 400px;
+    width: 600px;
+}
+
+#loginMessage {
+    color: rgb(245, 94, 94);
 }
 
 

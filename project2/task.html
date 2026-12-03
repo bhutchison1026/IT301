@@ -21,14 +21,14 @@
         <div id="options">
             <div id="search">
                 <img src="images/searchBar.png" alt="search bar design">
-                <input id="searchBar" class="gochi-hand-regular">
+                <input id="searchBar" class="gochi-hand-regular" placeholder="Search by task name...">
                 <button id="searchButton"></button>
             </div>
             <br>
             <div id="buttonOptions">
                 <img src="images/optionsBorder.png" alt="options menu border design" style="width: 90%;">
                 <p id="optionsTitle" class="gochi-hand-regular">Options</p>
-                <button type="button" class="button gochi-hand-regular" id="filter">Filter</button>
+                <button type="button" class="button gochi-hand-regular" id="sort">Sort</button>
                 <button type="button" class="button gochi-hand-regular" id="add">Add Task</button>
                 <button type="button" class="button gochi-hand-regular" id="delete">Delete Task</button>
             </div>
@@ -70,8 +70,26 @@
         </form>
     </div>
 
+    <div id="loginPopup" >
+        <div id="popupHeader">
+            <h2 class="gochi-hand-regular">Login</h2>
+            <!--<button id="closeButton" class="gochi-hand-regular button">X</button>-->
+        </div>
+        <form>
+            <label for="email" class="gochi-hand-regular">Email:</label>
+            <input id="email" type="email" class="gochi-hand-regular">
+            <br><br>
+            <label for="pw" class="gochi-hand-regular">Password:</label>
+            <input id="pw" type="password" class="gochi-hand-regular">
+            <br>
+            <p id="loginMessage" class="gochi-hand-regular"></p>
+            <button type="button" id="login" class="button gochi-hand-regular">Login</button>
+        </form>
+    </div>
+
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 </body>
 
 <script>
@@ -90,8 +108,31 @@
 
     // Connect to Firestore
     const db = firebase.firestore();
+    const auth = firebase.auth();
 
-    //HTML Elements
+    //Login
+    const email = document.getElementById("email");
+    const password = document.getElementById("pw");
+    const login = document.getElementById("login");
+    const loginMessage = document.getElementById("loginMessage");
+
+    login.addEventListener("click", async () => {
+        try {
+            const cred = await auth.signInWithEmailAndPassword(
+                email.value.trim(), password.value);
+            const uid = cred.user.uid;
+            console.table(cred);
+
+            const userDoc = await db.collection("users").doc(uid).get();
+            
+            loginPopup.style.display = "none";
+    
+        } catch (error) {
+            loginMessage.textContent = "Login failed. Check your details.";
+        }
+    });
+
+    //Post-Login
 
     const tasksContainer = document.getElementById("tasks");
 
@@ -153,7 +194,7 @@
 
             try {
                 await db.collection("tasks").doc(taskId).delete();
-                
+
             } catch (error) {
                 console.error("Error deleting task:", error);
                 alert("Could not delete task.");
@@ -179,7 +220,7 @@
 
     const add = document.getElementById("add");
     const del = document.getElementById("delete");
-    const filter = document.getElementById("filter");
+    const sort = document.getElementById("sort");
 
     const addPopup = document.getElementById("addPopup");
     const closeButton = document.getElementById("closeButton");
@@ -227,11 +268,11 @@
         tasksContainer.classList.toggle("delete-mode", isDeleteMode);
     });
 
-    filter.addEventListener("click", async () => {
+    sort.addEventListener("click", async () => {
         try {
 
         } catch (error) {
-            alert("'Filter Tasks' failed.");
+            alert("'sort Tasks' failed.");
         }
     });
 
