@@ -279,6 +279,30 @@ h1 {
     cursor: pointer;
 }
 
+#submitTask {
+    font-size: 1em;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+}
+
+#submitTask:hover{
+    background-color: #3a76cc;
+    color: #ffdce5;
+    cursor: pointer;
+}
+
+.button.selected {
+    background-color: #3a76cc;
+    color: #ffdce5;
+}
+
+#tasks.delete-mode .task:hover {
+    border-color: #c92a2a;
+    background-color: #ffe3e3;
+}
+
+
 
 
 @media screen and (max-width: 950px) {

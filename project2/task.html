@@ -28,9 +28,9 @@
             <div id="buttonOptions">
                 <img src="images/optionsBorder.png" alt="options menu border design" style="width: 90%;">
                 <p id="optionsTitle" class="gochi-hand-regular">Options</p>
-                <button class="button gochi-hand-regular" id="filter">Filter</button>
-                <button class="button gochi-hand-regular" id="add">Add Task</button>
-                <button class="button gochi-hand-regular" id="delete">Delete Task</button>
+                <button type="button" class="button gochi-hand-regular" id="filter">Filter</button>
+                <button type="button" class="button gochi-hand-regular" id="add">Add Task</button>
+                <button type="button" class="button gochi-hand-regular" id="delete">Delete Task</button>
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@
         <p id="taskTitle" class="gochi-hand-regular">Tasks</p>
         <div id="tasks" class="scroll-container"></div>
     </div>
-    
+
     <div id="addPopup">
         <div id="popupHeader">
             <h2 class="gochi-hand-regular">Add a Task</h2>
@@ -48,10 +48,10 @@
         </div>
         <form>
             <label for="taskNameInput" class="gochi-hand-regular">Task Name</label>
-            <input type="text" id="taskNameInput" class="gochi-hand-regular">
+            <input type="text" id="taskNameInput" class="gochi-hand-regular" required>
             <br><br>
             <label for="dueDateInput" class="gochi-hand-regular">Due Date</label>
-            <input type="text" id="dueDateInput" class="gochi-hand-regular">
+            <input type="text" id="dueDateInput" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
             <br><br>
 
             <label for="priorityInput" class="gochi-hand-regular">Priority</label>
@@ -66,6 +66,7 @@
                 <input type="radio" id="priority!!!" name="priorityInput" value="!!!">
                 <label for="priorityInput" class="gochi-hand-regular">!!!</label>
             </div>
+            <button type="button" id="submitTask" class="button gochi-hand-regular">Submit</button>
         </form>
     </div>
 
@@ -120,7 +121,44 @@
         prioDiv.appendChild(prioP);
 
         taskDiv.append(nameDiv, dateDiv, prioDiv);
+
+        taskDiv.addEventListener("click", () => {
+            const alreadySelected = selectedTaskId === doc.id;
+            clearTaskSelection();
+
+            if (!alreadySelected) {
+                selectedTaskId = doc.id;
+                taskDiv.classList.add("selected-task");
+            }
+        });
+
         tasksContainer.appendChild(taskDiv);
+
+        let selectedTaskId = null;
+
+        function clearTaskSelection() {
+            document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
+                el.classList.remove("selected-task");
+            });
+            selectedTaskId = null;
+        }
+
+        taskDiv.addEventListener("click", async () => {
+            if (!isDeleteMode) return;
+
+            const taskId = taskDiv.dataset.id;
+            const taskName = data.taskName || "this task";
+
+            if (!confirm(`Delete "${taskName}"?`)) return;
+
+            try {
+                await db.collection("tasks").doc(taskId).delete();
+                
+            } catch (error) {
+                console.error("Error deleting task:", error);
+                alert("Could not delete task.");
+            }
+        });
     }
 
     function listenToTasks() {
@@ -142,8 +180,10 @@
     const add = document.getElementById("add");
     const del = document.getElementById("delete");
     const filter = document.getElementById("filter");
+
     const addPopup = document.getElementById("addPopup");
     const closeButton = document.getElementById("closeButton");
+    const submitTask = document.getElementById("submitTask");
 
     add.addEventListener("click", async () => {
         addPopup.style.display = "flex";
@@ -151,16 +191,40 @@
 
     closeButton.addEventListener("click", async () => {
         addPopup.style.display = "none";
-    })
+    });
 
-    
-
-    del.addEventListener("click", async () => {
+    submitTask.addEventListener("click", async () => {
         try {
-            del.style.backgroundColor("red");
+            const taskNameInput = document.getElementById("taskNameInput");
+            const dueDateInput = document.getElementById("dueDateInput");
+            const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
+
+            console.log(taskNameInput.value);
+            console.log(dueDateInput.value);
+            console.log(priorityInput.value);
+
+            const docRef = await db.collection("tasks").add({
+                taskName: taskNameInput.value,
+                dueDate: dueDateInput.value,
+                priority: priorityInput.value
+            });
+            console.log("Saved doc ID:", docRef.id);
+            addPopup.style.display = "none";
+            //alert("Your data saved successfully");
         } catch (error) {
-            alert("'Delete Task' failed.");
+            console.error("Firebase error:", error);
+            alert("Could not save your data.");
         }
+    });
+
+
+    let isDeleteMode = false;
+
+    del.addEventListener("click", () => {
+        isDeleteMode = !isDeleteMode;
+        del.classList.toggle("selected", isDeleteMode);
+        del.setAttribute("aria-pressed", isDeleteMode);
+        tasksContainer.classList.toggle("delete-mode", isDeleteMode);
     });
 
     filter.addEventListener("click", async () => {
@@ -174,16 +238,3 @@
 </script>
 
 </html>
-<!-- 
-try {
-            const docRef = await db.collection("tasks").add({
-                taskName: "Placeholder Task 1",
-                dueDate: "2026-12-10",
-                priority: "!!!"
-            });
-            console.log("Saved doc ID:", docRef.id);
-            // alert("Your data saved successfully");
-        } catch (error) {
-            console.error("Firebase error:", error);
-            alert("Could not save your data.");
-        } -->
