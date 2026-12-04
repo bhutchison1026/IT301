@@ -44,7 +44,7 @@
     <div id="addPopup">
         <div id="popupHeader">
             <h2 class="gochi-hand-regular">Add a Task</h2>
-            <button id="closeButton" class="gochi-hand-regular button">X</button>
+            <button id="closeAddButton" class="gochi-hand-regular button">X</button>
         </div>
         <form id="addForm">
             <label for="taskNameInput" class="gochi-hand-regular">Task Name</label>
@@ -84,6 +84,33 @@
             <br>
             <p id="loginMessage" class="gochi-hand-regular"></p>
             <button type="button" id="login" class="button gochi-hand-regular">Login</button>
+        </form>
+    </div>
+
+    <div id="sortPopup">
+        <div id="sortPopupHeader">
+            <h2 class="gochi-hand-regular">Sort Tasks</h2>
+            <button id="closeSortButton" class="gochi-hand-regular button">X</button>
+        </div>
+        <form id="sortForm">
+            <div id="sortChoice">
+                <input type="radio" id="byName" name="sortChoices" value="byName">
+                <label for="sortChoices" class="gochi-hand-regular">By Name</label>
+                <br><br>
+                <input type="radio" id="byDate" name="sortChoices" value="byDate">
+                <label for="sortChoices" class="gochi-hand-regular">By Due Date</label>
+                <br><br>
+                <input type="radio" id="byPriority" name="sortChoices" value="byPriority">
+                <label for="sortChoices" class="gochi-hand-regular">By Priority</label>
+            </div>
+            <div id="sortOrder">
+                <input type="radio" id="ascending" name="sortOrders" value="ascending">
+                <label for="sortOrders" class="gochi-hand-regular">Ascending</label>
+                <br><br>
+                <input type="radio" id="descending" name="sortOrders" value="descending">
+                <label for="sortOrders" class="gochi-hand-regular">Descending</label>
+            </div>
+            <button type="button" id="sortTasks" class="button gochi-hand-regular">Sort</button>
         </form>
     </div>
 
@@ -256,15 +283,20 @@
     const sort = document.getElementById("sort");
 
     const addPopup = document.getElementById("addPopup");
-    const closeButton = document.getElementById("closeButton");
+    const closeAddButton = document.getElementById("closeAddButton");
+    const closeSortButton = document.getElementById("closeSortButton");
     const submitTask = document.getElementById("submitTask");
 
     add.addEventListener("click", async () => {
         addPopup.style.display = "flex";
     });
 
-    closeButton.addEventListener("click", async () => {
+    closeAddButton.addEventListener("click", async () => {
         addPopup.style.display = "none";
+    });
+
+    closeSortButton.addEventListener("click", async () => {
+        sortPopup.style.display = "none";
     });
 
     submitTask.addEventListener("click", async () => {
@@ -310,9 +342,9 @@
         tasksContainer.classList.toggle("delete-mode", isDeleteMode);
     });
 
-    sort.addEventListener("click", async () => {
+    sort.addEventListener("click", () => {
         try {
-
+            sortPopup.style.display = "flex";
         } catch (error) {
             alert("'sort Tasks' failed.");
         }
