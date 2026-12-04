@@ -290,7 +290,7 @@ h1 {
     bottom: 10px;
 }
 
-#submitTask:hover, #login:hover, #sortTasks:hover{
+#submitTask:hover, #login:hover, #sortTasks:hover, #logout:hover{
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
@@ -316,6 +316,13 @@ h1 {
     justify-content: space-around;
 }
 
+#logout {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    height: 30px;
+    width: 100px;
+}
 
 
 

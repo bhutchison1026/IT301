@@ -51,19 +51,19 @@
             <input type="text" id="taskNameInput" class="gochi-hand-regular" required>
             <br><br>
             <label for="dueDateInput" class="gochi-hand-regular">Due Date</label>
-            <input type="text" id="dueDateInput" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
+            <input type="date" id="dueDateInput" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
             <br><br>
 
             <label for="priorityInput" class="gochi-hand-regular">Priority</label>
             <br>
             <div id="priorityTypes">
-                <input type="radio" id="priority!" name="priorityInput" value="!">
+                <input type="radio" id="priority!" name="priorityInput" value="1">
                 <label for="priority!" class="gochi-hand-regular">!</label>
                 <br>
-                <input type="radio" id="priority!!" name="priorityInput" value="!!">
+                <input type="radio" id="priority!!" name="priorityInput" value="2">
                 <label for="priorityInput" class="gochi-hand-regular">!!</label>
                 <br>
-                <input type="radio" id="priority!!!" name="priorityInput" value="!!!">
+                <input type="radio" id="priority!!!" name="priorityInput" value="3">
                 <label for="priorityInput" class="gochi-hand-regular">!!!</label>
             </div>
             <button type="button" id="submitTask" class="button gochi-hand-regular">Submit</button>
@@ -95,24 +95,26 @@
         <form id="sortForm">
             <div id="sortChoice">
                 <input type="radio" id="byName" name="sortChoices" value="byName">
-                <label for="sortChoices" class="gochi-hand-regular">By Name</label>
+                <label for="byName" class="gochi-hand-regular">By Name</label>
                 <br><br>
                 <input type="radio" id="byDate" name="sortChoices" value="byDate">
-                <label for="sortChoices" class="gochi-hand-regular">By Due Date</label>
+                <label for="byDate" class="gochi-hand-regular">By Due Date</label>
                 <br><br>
                 <input type="radio" id="byPriority" name="sortChoices" value="byPriority">
-                <label for="sortChoices" class="gochi-hand-regular">By Priority</label>
+                <label for="byPriority" class="gochi-hand-regular">By Priority</label>
             </div>
             <div id="sortOrder">
                 <input type="radio" id="ascending" name="sortOrders" value="ascending">
-                <label for="sortOrders" class="gochi-hand-regular">Ascending</label>
+                <label for="ascending" class="gochi-hand-regular">Ascending</label>
                 <br><br>
                 <input type="radio" id="descending" name="sortOrders" value="descending">
-                <label for="sortOrders" class="gochi-hand-regular">Descending</label>
+                <label for="descending" class="gochi-hand-regular">Descending</label>
             </div>
             <button type="button" id="sortTasks" class="button gochi-hand-regular">Sort</button>
         </form>
     </div>
+
+    <button type="button" class="gochi-hand-regular button" id="logout">Logout</button>
 
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -139,6 +141,18 @@
 
     // import { getAuth, onAuthStateChanged } from "firebase/auth";
     let currentUser = null;
+    let unsubscribeTasks = null;
+    let currentSort = { choice: "byName", order: "ascending" };
+    const priorityLabels = {
+        1: "!",
+        2: "!!",
+        3: "!!!"
+    };
+    const sortFieldMap = {
+        byName: "taskName",
+        byDate: "dueDate",
+        byPriority: "priority"
+    };
 
     auth.onAuthStateChanged((user) => {
         if (user) {
@@ -178,9 +192,27 @@
         }
     });
 
+    logout.addEventListener("click", async () => {
+        try {
+            auth.signOut();
+            console.log("User signed out");
+        } catch (error) {
+            console.error("Error signing out:", error);
+        }
+    });
+
     //Post-Login
 
     const tasksContainer = document.getElementById("tasks");
+
+    let selectedTaskId = null;
+
+    function clearTaskSelection() {
+        document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
+            el.classList.remove("selected-task");
+        });
+        selectedTaskId = null;
+    }
 
     function renderTask(doc) {
         const data = doc.data();
@@ -204,34 +236,15 @@
         const prioDiv = document.createElement("div");
         prioDiv.className = "priority gochi-hand-regular";
         const prioP = document.createElement("p");
-        prioP.textContent = data.priority || "";
+        prioP.textContent = priorityLabels[Number(data.priority)] || data.priority || "";
         prioDiv.appendChild(prioP);
 
         taskDiv.append(nameDiv, dateDiv, prioDiv);
-
-        taskDiv.addEventListener("click", () => {
-            const alreadySelected = selectedTaskId === doc.id;
-            clearTaskSelection();
-
-            if (!alreadySelected) {
-                selectedTaskId = doc.id;
-                taskDiv.classList.add("selected-task");
-            }
-        });
-
         tasksContainer.appendChild(taskDiv);
 
-        let selectedTaskId = null;
-
-        function clearTaskSelection() {
-            document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
-                el.classList.remove("selected-task");
-            });
-            selectedTaskId = null;
-        }
-
         taskDiv.addEventListener("click", async () => {
-            const user = auth.currentUser; if (!user) return;
+            const user = auth.currentUser;
+            if (!user) return;
             const taskId = taskDiv.dataset.id;
             const taskName = data.taskName || "this task";
 
@@ -250,25 +263,39 @@
                     alert("Could not delete task.");
                 }
             } else {
+                const alreadySelected = selectedTaskId === doc.id;
+                clearTaskSelection();
+
+                if (!alreadySelected) {
+                    selectedTaskId = doc.id;
+                    taskDiv.classList.add("selected-task");
+                }
+
                 alert(`selected ${taskName}`);
             }
-
         });
     }
+    let latestTasks = [];
 
     function listenToTasks(uid) {
         if (typeof unsubscribeTasks === "function") {
             unsubscribeTasks();
         }
 
+        const field = sortFieldMap[currentSort.choice] || "taskName";
+        const direction = currentSort.order === "descending" ? "desc" : "asc";
+
         unsubscribeTasks = db
             .collection("users")
             .doc(uid)
             .collection("tasks")
+            .orderBy(field, direction)
             .onSnapshot(
                 (snapshot) => {
+                    latestTasks = [];
                     tasksContainer.innerHTML = "";
                     snapshot.forEach((doc) => {
+                        latestTasks.push({ id: doc.id, ...doc.data() });
                         renderTask(doc);
                     });
                 },
@@ -308,8 +335,9 @@
             const taskName = taskNameInput.value.trim();
             const dueDateInput = document.getElementById("dueDateInput");
             const dueDate = dueDateInput.value.trim();
+            console.log(dueDate);
             const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
-            const priority = priorityInput ? priorityInput.value : "!";
+            const priority = priorityInput ? Number(priorityInput.value) : 1;
             if (!taskName) return;
             if (!dueDate) return;
 
@@ -347,6 +375,26 @@
             sortPopup.style.display = "flex";
         } catch (error) {
             alert("'sort Tasks' failed.");
+        }
+    });
+
+    sortTasks.addEventListener("click", () => {
+        try {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const selectedChoice = document.querySelector('input[name="sortChoices"]:checked');
+            const selectedOrder = document.querySelector('input[name="sortOrders"]:checked');
+
+            const choice = selectedChoice ? selectedChoice.value : "byName";
+            const order = selectedOrder ? selectedOrder.value : "ascending";
+
+            currentSort = { choice, order };
+            listenToTasks(user.uid);
+            sortPopup.style.display = "none";
+        } catch (error) {
+            console.error("Sort error:", error);
+            alert("Could not sort your data.");
         }
     });
 
