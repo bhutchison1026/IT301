@@ -46,7 +46,7 @@
             <h2 class="gochi-hand-regular">Add a Task</h2>
             <button id="closeButton" class="gochi-hand-regular button">X</button>
         </div>
-        <form>
+        <form id="addForm">
             <label for="taskNameInput" class="gochi-hand-regular">Task Name</label>
             <input type="text" id="taskNameInput" class="gochi-hand-regular" required>
             <br><br>
@@ -70,7 +70,7 @@
         </form>
     </div>
 
-    <div id="loginPopup" >
+    <div id="loginPopup">
         <div id="popupHeader">
             <h2 class="gochi-hand-regular">Login</h2>
             <!--<button id="closeButton" class="gochi-hand-regular button">X</button>-->
@@ -110,6 +110,25 @@
     const db = firebase.firestore();
     const auth = firebase.auth();
 
+    // import { getAuth, onAuthStateChanged } from "firebase/auth";
+    let currentUser = null;
+
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            loginPopup.style.display = "none"
+            const uid = user.uid;
+            listenToTasks(user.uid);
+            currentUser = user
+        } else {
+            if (typeof unsubscribeTasks === "function") {
+                unsubscribeTasks();
+            }
+            unsubscribeTasks = null;
+            tasksContainer.innerHTML = "";
+            loginPopup.style.display = "flex";
+        }
+    });
+
     //Login
     const email = document.getElementById("email");
     const password = document.getElementById("pw");
@@ -124,9 +143,9 @@
             console.table(cred);
 
             const userDoc = await db.collection("users").doc(uid).get();
-            
+
             loginPopup.style.display = "none";
-    
+
         } catch (error) {
             loginMessage.textContent = "Login failed. Check your details.";
         }
@@ -185,38 +204,52 @@
         }
 
         taskDiv.addEventListener("click", async () => {
-            if (!isDeleteMode) return;
-
+            const user = auth.currentUser; if (!user) return;
             const taskId = taskDiv.dataset.id;
             const taskName = data.taskName || "this task";
 
-            if (!confirm(`Delete "${taskName}"?`)) return;
+            if (isDeleteMode) {
+                if (!confirm(`Delete "${taskName}"?`)) return;
 
-            try {
-                await db.collection("tasks").doc(taskId).delete();
-
-            } catch (error) {
-                console.error("Error deleting task:", error);
-                alert("Could not delete task.");
+                try {
+                    await db
+                        .collection("users")
+                        .doc(user.uid)
+                        .collection("tasks")
+                        .doc(taskId)
+                        .delete();
+                } catch (error) {
+                    console.error("Error deleting task:", error);
+                    alert("Could not delete task.");
+                }
+            } else {
+                alert(`selected ${taskName}`);
             }
+
         });
     }
 
-    function listenToTasks() {
-        db.collection("tasks").onSnapshot(
-            (snapshot) => {
-                tasksContainer.innerHTML = "";
-                snapshot.forEach((doc) => {
-                    renderTask(doc);
-                });
-            },
-            (error) => {
-                console.error("Error listening to tasks:", error);
-            }
-        );
-    }
+    function listenToTasks(uid) {
+        if (typeof unsubscribeTasks === "function") {
+            unsubscribeTasks();
+        }
 
-    listenToTasks();
+        unsubscribeTasks = db
+            .collection("users")
+            .doc(uid)
+            .collection("tasks")
+            .onSnapshot(
+                (snapshot) => {
+                    tasksContainer.innerHTML = "";
+                    snapshot.forEach((doc) => {
+                        renderTask(doc);
+                    });
+                },
+                (error) => {
+                    console.error("Error listening to tasks:", error);
+                }
+            );
+    }
 
     const add = document.getElementById("add");
     const del = document.getElementById("delete");
@@ -236,20 +269,29 @@
 
     submitTask.addEventListener("click", async () => {
         try {
+            const user = auth.currentUser; if (!user) return;
+
+            const addForm = document.getElementById("addForm");
             const taskNameInput = document.getElementById("taskNameInput");
+            const taskName = taskNameInput.value.trim();
             const dueDateInput = document.getElementById("dueDateInput");
+            const dueDate = dueDateInput.value.trim();
             const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
+            const priority = priorityInput ? priorityInput.value : "!";
+            if (!taskName) return;
+            if (!dueDate) return;
 
-            console.log(taskNameInput.value);
-            console.log(dueDateInput.value);
-            console.log(priorityInput.value);
-
-            const docRef = await db.collection("tasks").add({
-                taskName: taskNameInput.value,
-                dueDate: dueDateInput.value,
-                priority: priorityInput.value
-            });
+            const docRef = await db
+                .collection("users")
+                .doc(user.uid)
+                .collection("tasks")
+                .add({
+                    taskName: taskName,
+                    dueDate: dueDate,
+                    priority: priority
+                });
             console.log("Saved doc ID:", docRef.id);
+            addForm.reset();
             addPopup.style.display = "none";
             //alert("Your data saved successfully");
         } catch (error) {

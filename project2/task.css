@@ -237,11 +237,11 @@ h1 {
     width: 600px;
 }
 
-#addPopup, #loginPopup > form{
+#addPopup > form, #loginPopup > form{
     font-size: 3em;
 }
 
-#addPopup, #loginPopup > form > input {
+#addPopup > form > input, #loginPopup > form > input {
     border: #3a76cc solid 2px;
     background-color: transparent;
     border-radius: 3px;
@@ -303,7 +303,7 @@ h1 {
 }
 
 #loginPopup{
-    display: flex;
+    display: none;
     background-color: #ffdce5;
     /* display: flex; */
     flex-direction: column;
