@@ -328,7 +328,6 @@
             const taskName = taskNameInput.value.trim();
             const dueDateInput = document.getElementById("dueDateInput");
             const dueDate = dueDateInput.value.trim();
-            console.log(dueDate);
             const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
             const priority = priorityInput ? Number(priorityInput.value) : 1;
             if (!taskName) return;
@@ -346,7 +345,6 @@
             console.log("Saved doc ID:", docRef.id);
             addForm.reset();
             addPopup.style.display = "none";
-            //alert("Your data saved successfully");
         } catch (error) {
             console.error("Firebase error:", error);
             alert("Could not save your data.");
