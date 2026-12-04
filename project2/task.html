@@ -122,6 +122,7 @@
 </body>
 
 <script>
+    //CONFIGURE FIREBASE
     // Your web app's Firebase configuration
     const firebaseConfig = {
         apiKey: "AIzaSyDHbiTk3EmhEiK8KDZTBI2-wP0nSz0QNwc",
@@ -131,17 +132,20 @@
         messagingSenderId: "507196510240",
         appId: "1:507196510240:web:7c22fbc3c0009be9636c45"
     };
-
     // Initialize Firebase
     const app = firebase.initializeApp(firebaseConfig);
-
     // Connect to Firestore
     const db = firebase.firestore();
     const auth = firebase.auth();
 
-    // import { getAuth, onAuthStateChanged } from "firebase/auth";
+    //GLOBAL VARIABLES
+    
+    //defaults & misc.
     let currentUser = null;
     let unsubscribeTasks = null;
+    let selectedTaskId = null;
+    let latestTasks = [];
+    let isDeleteMode = false;
     let currentSort = { choice: "byName", order: "ascending" };
     const priorityLabels = {
         1: "!",
@@ -153,60 +157,25 @@
         byDate: "dueDate",
         byPriority: "priority"
     };
-
-    auth.onAuthStateChanged((user) => {
-        if (user) {
-            loginPopup.style.display = "none"
-            const uid = user.uid;
-            listenToTasks(user.uid);
-            currentUser = user
-        } else {
-            if (typeof unsubscribeTasks === "function") {
-                unsubscribeTasks();
-            }
-            unsubscribeTasks = null;
-            tasksContainer.innerHTML = "";
-            loginPopup.style.display = "flex";
-        }
-    });
-
-    //Login
+    
+    //inputs
     const email = document.getElementById("email");
     const password = document.getElementById("pw");
     const login = document.getElementById("login");
     const loginMessage = document.getElementById("loginMessage");
-
-    login.addEventListener("click", async () => {
-        try {
-            const cred = await auth.signInWithEmailAndPassword(
-                email.value.trim(), password.value);
-            const uid = cred.user.uid;
-            console.table(cred);
-
-            const userDoc = await db.collection("users").doc(uid).get();
-
-            loginPopup.style.display = "none";
-
-        } catch (error) {
-            loginMessage.textContent = "Login failed. Check your details.";
-        }
-    });
-
-    logout.addEventListener("click", async () => {
-        try {
-            auth.signOut();
-            console.log("User signed out");
-        } catch (error) {
-            console.error("Error signing out:", error);
-        }
-    });
-
-    //Post-Login
-
+    
+    //buttons
     const tasksContainer = document.getElementById("tasks");
+    const add = document.getElementById("add");
+    const del = document.getElementById("delete");
+    const sort = document.getElementById("sort");
+    const addPopup = document.getElementById("addPopup");
+    const closeAddButton = document.getElementById("closeAddButton");
+    const closeSortButton = document.getElementById("closeSortButton");
+    const submitTask = document.getElementById("submitTask");
 
-    let selectedTaskId = null;
 
+    //FUNCTIONS
     function clearTaskSelection() {
         document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
             el.classList.remove("selected-task");
@@ -275,7 +244,6 @@
             }
         });
     }
-    let latestTasks = [];
 
     function listenToTasks(uid) {
         if (typeof unsubscribeTasks === "function") {
@@ -305,25 +273,50 @@
             );
     }
 
-    const add = document.getElementById("add");
-    const del = document.getElementById("delete");
-    const sort = document.getElementById("sort");
+    //LISTENERS
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            loginPopup.style.display = "none"
+            const uid = user.uid;
+            listenToTasks(user.uid);
+            currentUser = user
+        } else {
+            if (typeof unsubscribeTasks === "function") {
+                unsubscribeTasks();
+            }
+            unsubscribeTasks = null;
+            tasksContainer.innerHTML = "";
+            loginPopup.style.display = "flex";
+        }
+    });
 
-    const addPopup = document.getElementById("addPopup");
-    const closeAddButton = document.getElementById("closeAddButton");
-    const closeSortButton = document.getElementById("closeSortButton");
-    const submitTask = document.getElementById("submitTask");
+    login.addEventListener("click", async () => {
+        try {
+            const cred = await auth.signInWithEmailAndPassword(
+                email.value.trim(), password.value);
+            const uid = cred.user.uid;
+            console.table(cred);
+
+            const userDoc = await db.collection("users").doc(uid).get();
+
+            loginPopup.style.display = "none";
+
+        } catch (error) {
+            loginMessage.textContent = "Login failed. Check your details.";
+        }
+    });
+
+    logout.addEventListener("click", async () => {
+        try {
+            auth.signOut();
+            console.log("User signed out");
+        } catch (error) {
+            console.error("Error signing out:", error);
+        }
+    });
 
     add.addEventListener("click", async () => {
         addPopup.style.display = "flex";
-    });
-
-    closeAddButton.addEventListener("click", async () => {
-        addPopup.style.display = "none";
-    });
-
-    closeSortButton.addEventListener("click", async () => {
-        sortPopup.style.display = "none";
     });
 
     submitTask.addEventListener("click", async () => {
@@ -360,8 +353,9 @@
         }
     });
 
-
-    let isDeleteMode = false;
+    closeAddButton.addEventListener("click", async () => {
+        addPopup.style.display = "none";
+    });
 
     del.addEventListener("click", () => {
         isDeleteMode = !isDeleteMode;
@@ -398,6 +392,9 @@
         }
     });
 
+    closeSortButton.addEventListener("click", async () => {
+        sortPopup.style.display = "none";
+    });
 </script>
 
 </html>
