@@ -252,11 +252,11 @@ h1 {
     height: 200px;
 }
 
-#priorityTypes{
+#priorityTypes, #priorityEditTypes{
     margin-left: 40px;
 }
 
-#popupHeader, #sortPopupHeader {
+#addPopupHeader, #sortPopupHeader, #editPopupHeader, #loginPopupHeader {
     display: flex;
     width: 90%;
     justify-content: space-between;
@@ -268,7 +268,7 @@ h1 {
     bottom: 50px;
 }
 
-#popupHeader > h2, #sortPopupHeader > h2 {
+#addPopupHeader > h2, #sortPopupHeader > h2, #editPopupHeader > h2, #loginPopupHeader > h2 {
     margin: 5px;
 }
 
@@ -322,6 +322,10 @@ h1 {
     left: 10px;
     height: 30px;
     width: 100px;
+}
+
+form > p {
+    margin: 0px;
 }
 
 

@@ -42,7 +42,7 @@
     </div>
 
     <div id="addPopup">
-        <div id="popupHeader">
+        <div id="addPopupHeader">
             <h2 class="gochi-hand-regular">Add a Task</h2>
             <button id="closeAddButton" class="gochi-hand-regular button">X</button>
         </div>
@@ -51,27 +51,26 @@
             <input type="text" id="taskNameInput" class="gochi-hand-regular" required>
             <br><br>
             <label for="dueDateInput" class="gochi-hand-regular">Due Date</label>
-            <input type="date" id="dueDateInput" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
+            <input type="date" id="dueDateInput" class="gochi-hand-regular">
             <br><br>
 
-            <label for="priorityInput" class="gochi-hand-regular">Priority</label>
-            <br>
+            <p class="gochi-hand-regular">Priority</p>
             <div id="priorityTypes">
                 <input type="radio" id="priority!" name="priorityInput" value="1">
                 <label for="priority!" class="gochi-hand-regular">!</label>
                 <br>
                 <input type="radio" id="priority!!" name="priorityInput" value="2">
-                <label for="priorityInput" class="gochi-hand-regular">!!</label>
+                <label for="priority!!" class="gochi-hand-regular">!!</label>
                 <br>
                 <input type="radio" id="priority!!!" name="priorityInput" value="3">
-                <label for="priorityInput" class="gochi-hand-regular">!!!</label>
+                <label for="priority!!!" class="gochi-hand-regular">!!!</label>
             </div>
             <button type="button" id="submitTask" class="button gochi-hand-regular">Submit</button>
         </form>
     </div>
 
     <div id="editPopup">
-        <div id="popupHeader">
+        <div id="editPopupHeader">
             <h2 class="gochi-hand-regular">Edit a Task</h2>
             <button id="closeEditButton" class="gochi-hand-regular button">X</button>
         </div>
@@ -80,11 +79,10 @@
             <input type="text" id="taskNameInputEdit" class="gochi-hand-regular" required>
             <br><br>
             <label for="dueDateInputEdit" class="gochi-hand-regular">Due Date</label>
-            <input type="date" id="dueDateInputEdit" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
+            <input type="date" id="dueDateInputEdit" class="gochi-hand-regular">
             <br><br>
 
-            <label for="priorityInputEdit" class="gochi-hand-regular">Priority</label>
-            <br>
+            <p class="gochi-hand-regular">Priority</p>
             <div id="priorityEditTypes">
                 <input type="radio" id="priority1" name="priorityInputEdit" value="1">
                 <label for="priority1" class="gochi-hand-regular">!</label>
@@ -100,7 +98,7 @@
     </div>
 
     <div id="loginPopup">
-        <div id="popupHeader">
+        <div id="loginPopupHeader">
             <h2 class="gochi-hand-regular">Login</h2>
             <!--<button id="closeButton" class="gochi-hand-regular button">X</button>-->
         </div>
@@ -148,377 +146,376 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-</body>
+    <script>
+        //CONFIGURE FIREBASE
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDHbiTk3EmhEiK8KDZTBI2-wP0nSz0QNwc",
+            authDomain: "it301-taskmanag.firebaseapp.com",
+            projectId: "it301-taskmanag",
+            storageBucket: "it301-taskmanag.firebasestorage.app",
+            messagingSenderId: "507196510240",
+            appId: "1:507196510240:web:7c22fbc3c0009be9636c45"
+        };
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        // Connect to Firestore
+        const db = firebase.firestore();
+        const auth = firebase.auth();
 
-<script>
-    //CONFIGURE FIREBASE
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-        apiKey: "AIzaSyDHbiTk3EmhEiK8KDZTBI2-wP0nSz0QNwc",
-        authDomain: "it301-taskmanag.firebaseapp.com",
-        projectId: "it301-taskmanag",
-        storageBucket: "it301-taskmanag.firebasestorage.app",
-        messagingSenderId: "507196510240",
-        appId: "1:507196510240:web:7c22fbc3c0009be9636c45"
-    };
-    // Initialize Firebase
-    const app = firebase.initializeApp(firebaseConfig);
-    // Connect to Firestore
-    const db = firebase.firestore();
-    const auth = firebase.auth();
+        //GLOBAL VARIABLES
 
-    //GLOBAL VARIABLES
+        //defaults & misc.
+        let currentUser = null;
+        let unsubscribeTasks = null;
+        let selectedTaskId = null;
+        let latestTasks = [];
+        let isDeleteMode = false;
+        let currentSort = { choice: "byName", order: "ascending" };
+        const priorityLabels = {
+            1: "!",
+            2: "!!",
+            3: "!!!"
+        };
+        const sortFieldMap = {
+            byName: "taskName",
+            byDate: "dueDate",
+            byPriority: "priority"
+        };
 
-    //defaults & misc.
-    let currentUser = null;
-    let unsubscribeTasks = null;
-    let selectedTaskId = null;
-    let latestTasks = [];
-    let isDeleteMode = false;
-    let currentSort = { choice: "byName", order: "ascending" };
-    const priorityLabels = {
-        1: "!",
-        2: "!!",
-        3: "!!!"
-    };
-    const sortFieldMap = {
-        byName: "taskName",
-        byDate: "dueDate",
-        byPriority: "priority"
-    };
+        //inputs
+        const email = document.getElementById("email");
+        const password = document.getElementById("pw");
+        const login = document.getElementById("login");
+        const loginMessage = document.getElementById("loginMessage");
 
-    //inputs
-    const email = document.getElementById("email");
-    const password = document.getElementById("pw");
-    const login = document.getElementById("login");
-    const loginMessage = document.getElementById("loginMessage");
-
-    //buttons
-    const tasksContainer = document.getElementById("tasks");
-    const add = document.getElementById("add");
-    const del = document.getElementById("delete");
-    const sort = document.getElementById("sort");
-    const addPopup = document.getElementById("addPopup");
-    const editPopup = document.getElementById("editPopup");
-    const closeAddButton = document.getElementById("closeAddButton");
-    const closeSortButton = document.getElementById("closeSortButton");
-    const closeEditButton = document.getElementById("closeEditButton");
-    const submitTask = document.getElementById("submitTask");
-    const editTask = document.getElementById("submitTaskEdit");
-    let searchTasks = false;
-    const searchBar = document.getElementById("searchBar");
-    const searchButton = document.getElementById("searchButton");
+        //buttons
+        const tasksContainer = document.getElementById("tasks");
+        const add = document.getElementById("add");
+        const del = document.getElementById("delete");
+        const sort = document.getElementById("sort");
+        const addPopup = document.getElementById("addPopup");
+        const editPopup = document.getElementById("editPopup");
+        const closeAddButton = document.getElementById("closeAddButton");
+        const closeSortButton = document.getElementById("closeSortButton");
+        const closeEditButton = document.getElementById("closeEditButton");
+        const submitTask = document.getElementById("submitTask");
+        const editTask = document.getElementById("submitTaskEdit");
+        let searchTasks = false;
+        const searchBar = document.getElementById("searchBar");
+        const searchButton = document.getElementById("searchButton");
 
 
-    //FUNCTIONS
-    function clearTaskSelection() {
-        document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
-            el.classList.remove("selected-task");
-        });
-        selectedTaskId = null;
-    }
+        //FUNCTIONS
+        function clearTaskSelection() {
+            document.querySelectorAll("#tasks .task.selected-task").forEach((el) => {
+                el.classList.remove("selected-task");
+            });
+            selectedTaskId = null;
+        }
 
-    function renderTask(doc) {
-        const data = doc.data();
+        function renderTask(doc) {
+            const data = doc.data();
 
-        const taskDiv = document.createElement("div");
-        taskDiv.className = "task";
-        taskDiv.dataset.id = doc.id;
+            const taskDiv = document.createElement("div");
+            taskDiv.className = "task";
+            taskDiv.dataset.id = doc.id;
 
-        const nameDiv = document.createElement("div");
-        nameDiv.className = "taskName gochi-hand-regular";
-        const nameP = document.createElement("p");
-        nameP.textContent = data.taskName || "";
-        nameDiv.appendChild(nameP);
+            const nameDiv = document.createElement("div");
+            nameDiv.className = "taskName gochi-hand-regular";
+            const nameP = document.createElement("p");
+            nameP.textContent = data.taskName || "";
+            nameDiv.appendChild(nameP);
 
-        const dateDiv = document.createElement("div");
-        dateDiv.className = "dueDate gochi-hand-regular";
-        const dateP = document.createElement("p");
-        dateP.textContent = data.dueDate || "";
-        dateDiv.appendChild(dateP);
+            const dateDiv = document.createElement("div");
+            dateDiv.className = "dueDate gochi-hand-regular";
+            const dateP = document.createElement("p");
+            dateP.textContent = data.dueDate || "";
+            dateDiv.appendChild(dateP);
 
-        const prioDiv = document.createElement("div");
-        prioDiv.className = "priority gochi-hand-regular";
-        const prioP = document.createElement("p");
-        prioP.textContent = priorityLabels[Number(data.priority)] || data.priority || "";
-        prioDiv.appendChild(prioP);
+            const prioDiv = document.createElement("div");
+            prioDiv.className = "priority gochi-hand-regular";
+            const prioP = document.createElement("p");
+            prioP.textContent = priorityLabels[Number(data.priority)] || data.priority || "";
+            prioDiv.appendChild(prioP);
 
-        taskDiv.append(nameDiv, dateDiv, prioDiv);
-        tasksContainer.appendChild(taskDiv);
+            taskDiv.append(nameDiv, dateDiv, prioDiv);
+            tasksContainer.appendChild(taskDiv);
 
-        taskDiv.addEventListener("click", async () => {
-            const user = auth.currentUser;
-            if (!user) return;
-            const taskId = taskDiv.dataset.id;
-            const taskName = data.taskName || "this task";
+            taskDiv.addEventListener("click", async () => {
+                const user = auth.currentUser;
+                if (!user) return;
+                const taskId = taskDiv.dataset.id;
+                const taskName = data.taskName || "this task";
 
-            if (isDeleteMode) {
-                if (!confirm(`Delete "${taskName}"?`)) return;
+                if (isDeleteMode) {
+                    if (!confirm(`Delete "${taskName}"?`)) return;
 
-                try {
-                    await db
-                        .collection("users")
-                        .doc(user.uid)
-                        .collection("tasks")
-                        .doc(taskId)
-                        .delete();
-                } catch (error) {
-                    console.error("Error deleting task:", error);
-                    alert("Could not delete task.");
-                }
-            } else {
-                const alreadySelected = selectedTaskId === doc.id;
-                clearTaskSelection();
-
-                if (!alreadySelected) {
-                    selectedTaskId = doc.id;
-                    taskDiv.classList.add("selected-task");
-                }
-
-                const taskNameInputEdit = document.getElementById("taskNameInputEdit");
-                const dueDateInputEdit = document.getElementById("dueDateInputEdit");
-                const priorityInputEdit = document.getElementById("priorityInputEdit");
-                const priority1 = document.getElementById("priority1");
-                const priority2 = document.getElementById("priority2");
-                const priority3 = document.getElementById("priority3");
-
-                editPopup.style.display = "flex";
-
-                taskNameInputEdit.value = data.taskName;
-                dueDateInputEdit.value = data.dueDate;
-                if (data.priority == 1) {
-                    priority1.checked = true;
-                } else if (data.priority == 2) {
-                    priority2.checked = true;
-                } else {
-                    priority3.checked = true;
-                }
-
-                editTask.addEventListener("click", async () => {
                     try {
-                        const editForm = document.getElementById("editForm");
-                        const taskNameInput = document.getElementById("taskNameInputEdit");
-                        const taskName = taskNameInput.value.trim();
-                        const dueDateInput = document.getElementById("dueDateInputEdit");
-                        const dueDate = dueDateInput.value.trim();
-                        const priorityInput = document.querySelector('input[name="priorityInputEdit"]:checked');
-                        const priority = priorityInput ? Number(priorityInput.value) : 1;
-                        if (!taskName) return;
-                        if (!dueDate) return;
-
-                        docRef = await db
+                        await db
                             .collection("users")
                             .doc(user.uid)
                             .collection("tasks")
                             .doc(taskId)
-                            .update({
-                                taskName: taskName,
-                                dueDate: dueDate,
-                                priority: priority
-                            });
-                        editPopup.style.display = "none";
+                            .delete();
                     } catch (error) {
-                        console.error("Firebase error:", error);
-                        alert("Could not edit your data.");
+                        console.error("Error deleting task:", error);
+                        alert("Could not delete task.");
                     }
-                });
-            }
-        });
-    }
+                } else {
+                    const alreadySelected = selectedTaskId === doc.id;
+                    clearTaskSelection();
 
-    function listenToTasks(uid) {
-        if (typeof unsubscribeTasks === "function") {
-            unsubscribeTasks();
+                    if (!alreadySelected) {
+                        selectedTaskId = doc.id;
+                        taskDiv.classList.add("selected-task");
+                    }
+
+                    const taskNameInputEdit = document.getElementById("taskNameInputEdit");
+                    const dueDateInputEdit = document.getElementById("dueDateInputEdit");
+                    const priorityInputEdit = document.getElementById("priorityInputEdit");
+                    const priority1 = document.getElementById("priority1");
+                    const priority2 = document.getElementById("priority2");
+                    const priority3 = document.getElementById("priority3");
+
+                    editPopup.style.display = "flex";
+
+                    taskNameInputEdit.value = data.taskName;
+                    dueDateInputEdit.value = data.dueDate;
+                    if (data.priority == 1) {
+                        priority1.checked = true;
+                    } else if (data.priority == 2) {
+                        priority2.checked = true;
+                    } else {
+                        priority3.checked = true;
+                    }
+
+                    editTask.addEventListener("click", async () => {
+                        try {
+                            const editForm = document.getElementById("editForm");
+                            const taskNameInput = document.getElementById("taskNameInputEdit");
+                            const taskName = taskNameInput.value.trim();
+                            const dueDateInput = document.getElementById("dueDateInputEdit");
+                            const dueDate = dueDateInput.value.trim();
+                            const priorityInput = document.querySelector('input[name="priorityInputEdit"]:checked');
+                            const priority = priorityInput ? Number(priorityInput.value) : 1;
+                            if (!taskName) return;
+                            if (!dueDate) return;
+
+                            docRef = await db
+                                .collection("users")
+                                .doc(user.uid)
+                                .collection("tasks")
+                                .doc(taskId)
+                                .update({
+                                    taskName: taskName,
+                                    dueDate: dueDate,
+                                    priority: priority
+                                });
+                            editPopup.style.display = "none";
+                        } catch (error) {
+                            console.error("Firebase error:", error);
+                            alert("Could not edit your data.");
+                        }
+                    });
+                }
+            });
         }
 
-        let searchBarVal = searchBar.value;
-
-        const field = sortFieldMap[currentSort.choice] || "taskName";
-        const direction = currentSort.order === "descending" ? "desc" : "asc";
-
-        if (searchTasks) {
-            unsubscribeTasks = db
-                .collection("users")
-                .doc(uid)
-                .collection("tasks")
-                .orderBy(field, direction)
-                .onSnapshot(
-                    (snapshot) => {
-                        latestTasks = [];
-                        tasksContainer.innerHTML = "";
-                        snapshot.forEach((doc) => {
-                            data = doc.data()
-                            if (data.taskName.toLowerCase().includes(searchBar.value.toLowerCase())) {
-                                try {
-                                    latestTasks.push({ id: doc.id, ...doc.data() });
-                                    renderTask(doc);
-                                } catch (error) {
-                                    console.log("Failed to search:", error);
-                                }
-                            }
-                        });
-                    },
-                    (error) => {
-                        console.error("Error listening to tasks:", error);
-                    }
-                );
-        } else {
-            unsubscribeTasks = db
-                .collection("users")
-                .doc(uid)
-                .collection("tasks")
-                .orderBy(field, direction)
-                .onSnapshot(
-                    (snapshot) => {
-                        latestTasks = [];
-                        tasksContainer.innerHTML = "";
-                        snapshot.forEach((doc) => {
-                            latestTasks.push({ id: doc.id, ...doc.data() });
-                            renderTask(doc);
-                        });
-                    },
-                    (error) => {
-                        console.error("Error listening to tasks:", error);
-                    }
-                );
-        }
-    }
-
-    //LISTENERS
-    auth.onAuthStateChanged((user) => {
-        if (user) {
-            loginPopup.style.display = "none"
-            const uid = user.uid;
-            listenToTasks(user.uid);
-            currentUser = user
-        } else {
+        function listenToTasks(uid) {
             if (typeof unsubscribeTasks === "function") {
                 unsubscribeTasks();
             }
-            unsubscribeTasks = null;
-            tasksContainer.innerHTML = "";
-            loginPopup.style.display = "flex";
+
+            let searchBarVal = searchBar.value;
+
+            const field = sortFieldMap[currentSort.choice] || "taskName";
+            const direction = currentSort.order === "descending" ? "desc" : "asc";
+
+            if (searchTasks) {
+                unsubscribeTasks = db
+                    .collection("users")
+                    .doc(uid)
+                    .collection("tasks")
+                    .orderBy(field, direction)
+                    .onSnapshot(
+                        (snapshot) => {
+                            latestTasks = [];
+                            tasksContainer.innerHTML = "";
+                            snapshot.forEach((doc) => {
+                                data = doc.data()
+                                if (data.taskName.toLowerCase().includes(searchBar.value.toLowerCase())) {
+                                    try {
+                                        latestTasks.push({ id: doc.id, ...doc.data() });
+                                        renderTask(doc);
+                                    } catch (error) {
+                                        console.log("Failed to search:", error);
+                                    }
+                                }
+                            });
+                        },
+                        (error) => {
+                            console.error("Error listening to tasks:", error);
+                        }
+                    );
+            } else {
+                unsubscribeTasks = db
+                    .collection("users")
+                    .doc(uid)
+                    .collection("tasks")
+                    .orderBy(field, direction)
+                    .onSnapshot(
+                        (snapshot) => {
+                            latestTasks = [];
+                            tasksContainer.innerHTML = "";
+                            snapshot.forEach((doc) => {
+                                latestTasks.push({ id: doc.id, ...doc.data() });
+                                renderTask(doc);
+                            });
+                        },
+                        (error) => {
+                            console.error("Error listening to tasks:", error);
+                        }
+                    );
+            }
         }
-    });
 
-    login.addEventListener("click", async () => {
-        try {
-            const cred = await auth.signInWithEmailAndPassword(
-                email.value.trim(), password.value);
-            const uid = cred.user.uid;
-            console.table(cred);
+        //LISTENERS
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                loginPopup.style.display = "none"
+                const uid = user.uid;
+                listenToTasks(user.uid);
+                currentUser = user
+            } else {
+                if (typeof unsubscribeTasks === "function") {
+                    unsubscribeTasks();
+                }
+                unsubscribeTasks = null;
+                tasksContainer.innerHTML = "";
+                loginPopup.style.display = "flex";
+            }
+        });
 
-            const userDoc = await db.collection("users").doc(uid).get();
+        login.addEventListener("click", async () => {
+            try {
+                const cred = await auth.signInWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                const uid = cred.user.uid;
+                console.table(cred);
 
-            loginPopup.style.display = "none";
+                const userDoc = await db.collection("users").doc(uid).get();
 
-        } catch (error) {
-            loginMessage.textContent = "Login failed. Check your details.";
-        }
-    });
+                loginPopup.style.display = "none";
 
-    logout.addEventListener("click", async () => {
-        try {
-            auth.signOut();
-            console.log("User signed out");
-        } catch (error) {
-            console.error("Error signing out:", error);
-        }
-    });
+            } catch (error) {
+                loginMessage.textContent = "Login failed. Check your details.";
+            }
+        });
 
-    add.addEventListener("click", async () => {
-        addPopup.style.display = "flex";
-    });
+        logout.addEventListener("click", async () => {
+            try {
+                auth.signOut();
+                console.log("User signed out");
+            } catch (error) {
+                console.error("Error signing out:", error);
+            }
+        });
 
-    submitTask.addEventListener("click", async () => {
-        try {
-            const user = auth.currentUser; if (!user) return;
+        add.addEventListener("click", async () => {
+            addPopup.style.display = "flex";
+        });
 
-            const addForm = document.getElementById("addForm");
-            const taskNameInput = document.getElementById("taskNameInput");
-            const taskName = taskNameInput.value.trim();
-            const dueDateInput = document.getElementById("dueDateInput");
-            const dueDate = dueDateInput.value.trim();
-            const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
-            const priority = priorityInput ? Number(priorityInput.value) : 1;
-            if (!taskName) return;
-            if (!dueDate) return;
+        submitTask.addEventListener("click", async () => {
+            try {
+                const user = auth.currentUser; if (!user) return;
 
-            const docRef = await db
-                .collection("users")
-                .doc(user.uid)
-                .collection("tasks")
-                .add({
-                    taskName: taskName,
-                    dueDate: dueDate,
-                    priority: priority
-                });
-            console.log("Saved doc ID:", docRef.id);
-            addForm.reset();
+                const addForm = document.getElementById("addForm");
+                const taskNameInput = document.getElementById("taskNameInput");
+                const taskName = taskNameInput.value.trim();
+                const dueDateInput = document.getElementById("dueDateInput");
+                const dueDate = dueDateInput.value.trim();
+                const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
+                const priority = priorityInput ? Number(priorityInput.value) : 1;
+                if (!taskName) return;
+                if (!dueDate) return;
+
+                const docRef = await db
+                    .collection("users")
+                    .doc(user.uid)
+                    .collection("tasks")
+                    .add({
+                        taskName: taskName,
+                        dueDate: dueDate,
+                        priority: priority
+                    });
+                console.log("Saved doc ID:", docRef.id);
+                addForm.reset();
+                addPopup.style.display = "none";
+            } catch (error) {
+                console.error("Firebase error:", error);
+                alert("Could not save your data.");
+            }
+        });
+
+        closeAddButton.addEventListener("click", async () => {
             addPopup.style.display = "none";
-        } catch (error) {
-            console.error("Firebase error:", error);
-            alert("Could not save your data.");
-        }
-    });
+        });
 
-    closeAddButton.addEventListener("click", async () => {
-        addPopup.style.display = "none";
-    });
+        del.addEventListener("click", () => {
+            isDeleteMode = !isDeleteMode;
+            del.classList.toggle("selected", isDeleteMode);
+            del.setAttribute("aria-pressed", isDeleteMode);
+            tasksContainer.classList.toggle("delete-mode", isDeleteMode);
+        });
 
-    del.addEventListener("click", () => {
-        isDeleteMode = !isDeleteMode;
-        del.classList.toggle("selected", isDeleteMode);
-        del.setAttribute("aria-pressed", isDeleteMode);
-        tasksContainer.classList.toggle("delete-mode", isDeleteMode);
-    });
+        sort.addEventListener("click", () => {
+            try {
+                sortPopup.style.display = "flex";
+            } catch (error) {
+                alert("'sort Tasks' failed.");
+            }
+        });
 
-    sort.addEventListener("click", () => {
-        try {
-            sortPopup.style.display = "flex";
-        } catch (error) {
-            alert("'sort Tasks' failed.");
-        }
-    });
+        sortTasks.addEventListener("click", () => {
+            try {
+                const user = auth.currentUser;
+                if (!user) return;
 
-    sortTasks.addEventListener("click", () => {
-        try {
-            const user = auth.currentUser;
-            if (!user) return;
+                const selectedChoice = document.querySelector('input[name="sortChoices"]:checked');
+                const selectedOrder = document.querySelector('input[name="sortOrders"]:checked');
 
-            const selectedChoice = document.querySelector('input[name="sortChoices"]:checked');
-            const selectedOrder = document.querySelector('input[name="sortOrders"]:checked');
+                const choice = selectedChoice ? selectedChoice.value : "byName";
+                const order = selectedOrder ? selectedOrder.value : "ascending";
 
-            const choice = selectedChoice ? selectedChoice.value : "byName";
-            const order = selectedOrder ? selectedOrder.value : "ascending";
+                currentSort = { choice, order };
+                listenToTasks(user.uid);
+                sortPopup.style.display = "none";
+            } catch (error) {
+                console.error("Sort error:", error);
+                alert("Could not sort your data.");
+            }
+        });
 
-            currentSort = { choice, order };
-            listenToTasks(user.uid);
+        closeSortButton.addEventListener("click", async () => {
             sortPopup.style.display = "none";
-        } catch (error) {
-            console.error("Sort error:", error);
-            alert("Could not sort your data.");
-        }
-    });
+        });
 
-    closeSortButton.addEventListener("click", async () => {
-        sortPopup.style.display = "none";
-    });
+        closeEditButton.addEventListener("click", async () => {
+            editPopup.style.display = "none";
+        });
 
-    closeEditButton.addEventListener("click", async () => {
-        editPopup.style.display = "none";
-    });
+        searchBar.addEventListener("input", async () => {
+            const user = auth.currentUser;
+            if (searchBar.value == "") {
+                searchTasks = false;
+            } else {
+                searchTasks = true;
+            }
+            listenToTasks(user.uid);
+        });
 
-    searchBar.addEventListener("input", async () => {
-        const user = auth.currentUser;
-        if (searchBar.value == "") {
-            searchTasks = false;
-        } else {
-            searchTasks = true;
-        }
-        listenToTasks(user.uid);
-    });
-
-</script>
+    </script>
+</body>
 
 </html>
