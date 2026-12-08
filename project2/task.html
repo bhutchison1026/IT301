@@ -22,7 +22,7 @@
             <div id="search">
                 <img src="images/searchBar.png" alt="search bar design">
                 <input id="searchBar" class="gochi-hand-regular" placeholder="Search by task name...">
-                <button id="searchButton"></button>
+                <button type="button" id="searchButton"></button>
             </div>
             <br>
             <div id="buttonOptions">
@@ -205,6 +205,9 @@
     const closeEditButton = document.getElementById("closeEditButton");
     const submitTask = document.getElementById("submitTask");
     const editTask = document.getElementById("submitTaskEdit");
+    let searchTasks = false;
+    const searchBar = document.getElementById("searchBar");
+    const searchButton = document.getElementById("searchButton");
 
 
     //FUNCTIONS
@@ -328,27 +331,57 @@
             unsubscribeTasks();
         }
 
+        let searchBarVal = searchBar.value;
+
         const field = sortFieldMap[currentSort.choice] || "taskName";
         const direction = currentSort.order === "descending" ? "desc" : "asc";
 
-        unsubscribeTasks = db
-            .collection("users")
-            .doc(uid)
-            .collection("tasks")
-            .orderBy(field, direction)
-            .onSnapshot(
-                (snapshot) => {
-                    latestTasks = [];
-                    tasksContainer.innerHTML = "";
-                    snapshot.forEach((doc) => {
-                        latestTasks.push({ id: doc.id, ...doc.data() });
-                        renderTask(doc);
-                    });
-                },
-                (error) => {
-                    console.error("Error listening to tasks:", error);
-                }
-            );
+        if (searchTasks) {
+            unsubscribeTasks = db
+                .collection("users")
+                .doc(uid)
+                .collection("tasks")
+                .orderBy(field, direction)
+                .onSnapshot(
+                    (snapshot) => {
+                        latestTasks = [];
+                        tasksContainer.innerHTML = "";
+                        snapshot.forEach((doc) => {
+                            data = doc.data()
+                            if (data.taskName.toLowerCase().includes(searchBar.value.toLowerCase())) {
+                                try {
+                                    latestTasks.push({ id: doc.id, ...doc.data() });
+                                    renderTask(doc);
+                                } catch (error) {
+                                    console.log("Failed to search:", error);
+                                }
+                            }
+                        });
+                    },
+                    (error) => {
+                        console.error("Error listening to tasks:", error);
+                    }
+                );
+        } else {
+            unsubscribeTasks = db
+                .collection("users")
+                .doc(uid)
+                .collection("tasks")
+                .orderBy(field, direction)
+                .onSnapshot(
+                    (snapshot) => {
+                        latestTasks = [];
+                        tasksContainer.innerHTML = "";
+                        snapshot.forEach((doc) => {
+                            latestTasks.push({ id: doc.id, ...doc.data() });
+                            renderTask(doc);
+                        });
+                    },
+                    (error) => {
+                        console.error("Error listening to tasks:", error);
+                    }
+                );
+        }
     }
 
     //LISTENERS
@@ -475,7 +508,16 @@
     closeEditButton.addEventListener("click", async () => {
         editPopup.style.display = "none";
     });
-    
+
+    searchBar.addEventListener("input", async () => {
+        const user = auth.currentUser;
+        if (searchBar.value == "") {
+            searchTasks = false;
+        } else {
+            searchTasks = true;
+        }
+        listenToTasks(user.uid);
+    });
 
 </script>
 
