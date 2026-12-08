@@ -70,6 +70,35 @@
         </form>
     </div>
 
+    <div id="editPopup">
+        <div id="popupHeader">
+            <h2 class="gochi-hand-regular">Edit a Task</h2>
+            <button id="closeEditButton" class="gochi-hand-regular button">X</button>
+        </div>
+        <form id="editForm">
+            <label for="taskNameInputEdit" class="gochi-hand-regular">Task Name</label>
+            <input type="text" id="taskNameInputEdit" class="gochi-hand-regular" required>
+            <br><br>
+            <label for="dueDateInputEdit" class="gochi-hand-regular">Due Date</label>
+            <input type="date" id="dueDateInputEdit" class="gochi-hand-regular" placeholder="mm/dd/yyyy">
+            <br><br>
+
+            <label for="priorityInputEdit" class="gochi-hand-regular">Priority</label>
+            <br>
+            <div id="priorityEditTypes">
+                <input type="radio" id="priority1" name="priorityInputEdit" value="1">
+                <label for="priority1" class="gochi-hand-regular">!</label>
+                <br>
+                <input type="radio" id="priority2" name="priorityInputEdit" value="2">
+                <label for="priority2" class="gochi-hand-regular">!!</label>
+                <br>
+                <input type="radio" id="priority3" name="priorityInputEdit" value="3">
+                <label for="priority3" class="gochi-hand-regular">!!!</label>
+            </div>
+            <button type="button" id="submitTaskEdit" class="button gochi-hand-regular">Submit</button>
+        </form>
+    </div>
+
     <div id="loginPopup">
         <div id="popupHeader">
             <h2 class="gochi-hand-regular">Login</h2>
@@ -139,7 +168,7 @@
     const auth = firebase.auth();
 
     //GLOBAL VARIABLES
-    
+
     //defaults & misc.
     let currentUser = null;
     let unsubscribeTasks = null;
@@ -157,22 +186,25 @@
         byDate: "dueDate",
         byPriority: "priority"
     };
-    
+
     //inputs
     const email = document.getElementById("email");
     const password = document.getElementById("pw");
     const login = document.getElementById("login");
     const loginMessage = document.getElementById("loginMessage");
-    
+
     //buttons
     const tasksContainer = document.getElementById("tasks");
     const add = document.getElementById("add");
     const del = document.getElementById("delete");
     const sort = document.getElementById("sort");
     const addPopup = document.getElementById("addPopup");
+    const editPopup = document.getElementById("editPopup");
     const closeAddButton = document.getElementById("closeAddButton");
     const closeSortButton = document.getElementById("closeSortButton");
+    const closeEditButton = document.getElementById("closeEditButton");
     const submitTask = document.getElementById("submitTask");
+    const editTask = document.getElementById("submitTaskEdit");
 
 
     //FUNCTIONS
@@ -240,7 +272,53 @@
                     taskDiv.classList.add("selected-task");
                 }
 
-                alert(`selected ${taskName}`);
+                const taskNameInputEdit = document.getElementById("taskNameInputEdit");
+                const dueDateInputEdit = document.getElementById("dueDateInputEdit");
+                const priorityInputEdit = document.getElementById("priorityInputEdit");
+                const priority1 = document.getElementById("priority1");
+                const priority2 = document.getElementById("priority2");
+                const priority3 = document.getElementById("priority3");
+
+                editPopup.style.display = "flex";
+
+                taskNameInputEdit.value = data.taskName;
+                dueDateInputEdit.value = data.dueDate;
+                if (data.priority == 1) {
+                    priority1.checked = true;
+                } else if (data.priority == 2) {
+                    priority2.checked = true;
+                } else {
+                    priority3.checked = true;
+                }
+
+                editTask.addEventListener("click", async () => {
+                    try {
+                        const editForm = document.getElementById("editForm");
+                        const taskNameInput = document.getElementById("taskNameInputEdit");
+                        const taskName = taskNameInput.value.trim();
+                        const dueDateInput = document.getElementById("dueDateInputEdit");
+                        const dueDate = dueDateInput.value.trim();
+                        const priorityInput = document.querySelector('input[name="priorityInputEdit"]:checked');
+                        const priority = priorityInput ? Number(priorityInput.value) : 1;
+                        if (!taskName) return;
+                        if (!dueDate) return;
+
+                        docRef = await db
+                            .collection("users")
+                            .doc(user.uid)
+                            .collection("tasks")
+                            .doc(taskId)
+                            .update({
+                                taskName: taskName,
+                                dueDate: dueDate,
+                                priority: priority
+                            });
+                        editPopup.style.display = "none";
+                    } catch (error) {
+                        console.error("Firebase error:", error);
+                        alert("Could not edit your data.");
+                    }
+                });
             }
         });
     }
@@ -393,6 +471,12 @@
     closeSortButton.addEventListener("click", async () => {
         sortPopup.style.display = "none";
     });
+
+    closeEditButton.addEventListener("click", async () => {
+        editPopup.style.display = "none";
+    });
+    
+
 </script>
 
 </html>

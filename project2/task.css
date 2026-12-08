@@ -223,7 +223,7 @@ h1 {
     text-align: center;
 }
 
-#addPopup, #loginPopup, #sortPopup {
+#addPopup, #loginPopup, #sortPopup, #editPopup {
     display: none;
     background-color: #ffdce5;
     flex-direction: column;
@@ -236,11 +236,11 @@ h1 {
     width: 600px;
 }
 
-#addPopup > form, #loginPopup > form, #sortPopup > form{
+#addPopup > form, #loginPopup > form, #sortPopup > form, #editPopup > form{
     font-size: 3em;
 }
 
-#addPopup > form > input, #loginPopup > form > input {
+#addPopup > form > input, #loginPopup > form > input, #editPopup > form > input {
     border: #3a76cc solid 2px;
     background-color: transparent;
     border-radius: 3px;
@@ -272,25 +272,25 @@ h1 {
     margin: 5px;
 }
 
-#closeAddButton, #closeSortButton{
+#closeAddButton, #closeSortButton, #closeEditButton{
     width: 50px;
     font-size: 1.5em;
 }
 
-#closeAddButton:hover, #closeSortButton:hover{
+#closeAddButton:hover, #closeSortButton:hover, #closeEditButton:hover{
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
 }
 
-#submitTask, #login, #sortTasks {
+#submitTask, #login, #sortTasks, #submitTaskEdit {
     font-size: 1em;
     position: absolute;
     right: 10px;
     bottom: 10px;
 }
 
-#submitTask:hover, #login:hover, #sortTasks:hover, #logout:hover{
+#submitTask:hover, #login:hover, #sortTasks:hover, #logout:hover, #submitTaskEdit:hover{
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
