@@ -39,6 +39,8 @@
         <img src="images/tasksBorder.png" alt="task list border design" style="width: 90%">
         <p id="taskTitle" class="gochi-hand-regular">Tasks</p>
         <div id="tasks" class="scroll-container"></div>
+        <p id="thisWeek" class="gochi-hand-regular button"></p>
+        <p id="total" class="gochi-hand-regular button"></p>
     </div>
 
     <div id="addPopup">
@@ -166,6 +168,11 @@
         //GLOBAL VARIABLES
 
         //defaults & misc.
+        const now = new Date();
+        let todaysDate = now.toLocaleDateString('en-CA');
+        const nextWeekObj = new Date(now);
+        nextWeekObj.setDate(nextWeekObj.getDate() + 7);
+        const nextWeekDate = nextWeekObj.toLocaleDateString('en-CA');
         let currentUser = null;
         let unsubscribeTasks = null;
         let selectedTaskId = null;
@@ -326,9 +333,8 @@
             if (typeof unsubscribeTasks === "function") {
                 unsubscribeTasks();
             }
-
             let searchBarVal = searchBar.value;
-
+            let weekCount = "hi";
             const field = sortFieldMap[currentSort.choice] || "taskName";
             const direction = currentSort.order === "descending" ? "desc" : "asc";
 
@@ -340,12 +346,18 @@
                     .orderBy(field, direction)
                     .onSnapshot(
                         (snapshot) => {
+                            let taskCount = 0;
+                            let weekCount = 0;
                             latestTasks = [];
                             tasksContainer.innerHTML = "";
                             snapshot.forEach((doc) => {
                                 data = doc.data()
                                 if (data.taskName.toLowerCase().includes(searchBar.value.toLowerCase())) {
                                     try {
+                                        if (data.dueDate < nextWeekDate) {
+                                            weekCount += 1;
+                                        }
+                                        taskCount += 1;
                                         latestTasks.push({ id: doc.id, ...doc.data() });
                                         renderTask(doc);
                                     } catch (error) {
@@ -366,18 +378,30 @@
                     .orderBy(field, direction)
                     .onSnapshot(
                         (snapshot) => {
+                            let taskCount = 0;
+                            let weekCount = 0;
                             latestTasks = [];
                             tasksContainer.innerHTML = "";
                             snapshot.forEach((doc) => {
+                                data = doc.data()
+                                if (data.dueDate < nextWeekDate) {
+                                    weekCount += 1;
+                                }
+                                taskCount += 1;
                                 latestTasks.push({ id: doc.id, ...doc.data() });
                                 renderTask(doc);
                             });
+                            total.textContent = "Total tasks: " + taskCount;
+                            thisWeek.textContent = "Tasks this week: " + weekCount;
                         },
                         (error) => {
                             console.error("Error listening to tasks:", error);
                         }
+
                     );
             }
+            // console.log(taskCount);
+            
         }
 
         //LISTENERS

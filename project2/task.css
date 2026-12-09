@@ -163,12 +163,12 @@ h1 {
 }
 
 .scroll-container {
-    height: 84%;
+    height: 75%;
     width: 78%;
     overflow-y: auto;
     padding: 10px;
     position: absolute;
-    top: 53%;
+    top: 49%;
     left: 55.5%;
     transform: translate(-50%, -50%);
     padding: 12px 24px;
@@ -223,24 +223,32 @@ h1 {
     text-align: center;
 }
 
-#addPopup, #loginPopup, #sortPopup, #editPopup {
+#addPopup,
+#loginPopup,
+#sortPopup,
+#editPopup {
     display: none;
     background-color: #ffdce5;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    position:absolute;
-    border:#3a76cc solid 10px;
+    position: absolute;
+    border: #3a76cc solid 10px;
     border-radius: 10px;
     height: 400px;
     width: 600px;
 }
 
-#addPopup > form, #loginPopup > form, #sortPopup > form, #editPopup > form{
+#addPopup>form,
+#loginPopup>form,
+#sortPopup>form,
+#editPopup>form {
     font-size: 3em;
 }
 
-#addPopup > form > input, #loginPopup > form > input, #editPopup > form > input {
+#addPopup>form>input,
+#loginPopup>form>input,
+#editPopup>form>input {
     border: #3a76cc solid 2px;
     background-color: transparent;
     border-radius: 3px;
@@ -248,15 +256,19 @@ h1 {
     width: 250px;
 }
 
-#addPopup > input{
+#addPopup>input {
     height: 200px;
 }
 
-#priorityTypes, #priorityEditTypes{
+#priorityTypes,
+#priorityEditTypes {
     margin-left: 40px;
 }
 
-#addPopupHeader, #sortPopupHeader, #editPopupHeader, #loginPopupHeader {
+#addPopupHeader,
+#sortPopupHeader,
+#editPopupHeader,
+#loginPopupHeader {
     display: flex;
     width: 90%;
     justify-content: space-between;
@@ -268,29 +280,43 @@ h1 {
     bottom: 50px;
 }
 
-#addPopupHeader > h2, #sortPopupHeader > h2, #editPopupHeader > h2, #loginPopupHeader > h2 {
+#addPopupHeader>h2,
+#sortPopupHeader>h2,
+#editPopupHeader>h2,
+#loginPopupHeader>h2 {
     margin: 5px;
 }
 
-#closeAddButton, #closeSortButton, #closeEditButton{
+#closeAddButton,
+#closeSortButton,
+#closeEditButton {
     width: 50px;
     font-size: 1.5em;
 }
 
-#closeAddButton:hover, #closeSortButton:hover, #closeEditButton:hover{
+#closeAddButton:hover,
+#closeSortButton:hover,
+#closeEditButton:hover {
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
 }
 
-#submitTask, #login, #sortTasks, #submitTaskEdit {
+#submitTask,
+#login,
+#sortTasks,
+#submitTaskEdit {
     font-size: 1em;
     position: absolute;
     right: 10px;
     bottom: 10px;
 }
 
-#submitTask:hover, #login:hover, #sortTasks:hover, #logout:hover, #submitTaskEdit:hover{
+#submitTask:hover,
+#login:hover,
+#sortTasks:hover,
+#logout:hover,
+#submitTaskEdit:hover {
     background-color: #3a76cc;
     color: #ffdce5;
     cursor: pointer;
@@ -324,14 +350,32 @@ h1 {
     width: 100px;
 }
 
-form > p {
+form>p {
     margin: 0px;
 }
 
+#thisWeek {
+    position: absolute;
+    bottom: 1%;
+    right: 3.5%;
+    height: 40px;
+    width: 40%;
+    text-align: center;
+    padding-top: 10px;
+}
 
+#total {
+    position: absolute;
+    bottom: 1%;
+    left: 14%;
+    height: 40px;
+    width: 40%;
+    text-align: center;
+    padding-top: 10px;
+}
 
 @media screen and (max-width: 950px) {
-    
+
     #title {
         width: 90%;
         justify-content: center;
@@ -346,8 +390,8 @@ form > p {
     }
 
     .scroll-container {
-        height: 78%;
-        top: 53%;
+        height: 73%;
+        top: 48%;
         left: 51%;
     }
 
@@ -372,6 +416,24 @@ form > p {
 
     #search {
         max-width: 500px;
+    }
+
+    #thisWeek {
+        bottom: 1%;
+        right: 8.5%;
+        height: 40px;
+        width: 40%;
+        text-align: center;
+        padding-top: 10px;
+    }
+
+    #total {
+        bottom: 1%;
+        left: 9%;
+        height: 40px;
+        width: 40%;
+        text-align: center;
+        padding-top: 10px;
     }
 }
 
