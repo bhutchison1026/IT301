@@ -310,8 +310,23 @@
                             const dueDate = dueDateInput.value.trim();
                             const priorityInput = document.querySelector('input[name="priorityInputEdit"]:checked');
                             const priority = priorityInput ? Number(priorityInput.value) : 1;
-                            if (!taskName) return;
-                            if (!dueDate) return;
+                            if (!taskName) {
+                                taskNameInput.style.borderColor = 'red';
+                                taskNameInput.placeholder = 'Required!'
+                            } else {
+                                taskNameInput.style.borderColor = '#3a76cc';
+                            }
+
+                            if (!dueDate) {
+                                dueDateInput.style.borderColor = 'red';
+                                dueDateInput.style.color = 'red';
+                            } else {
+                                dueDateInput.style.borderColor = '#3a76cc';
+                                dueDateInput.style.color = '#3a76cc';
+                            }
+                            if (!taskName || !dueDate) {
+                                return;
+                            }
 
                             docRef = await db
                                 .collection("users")
@@ -464,8 +479,23 @@
                 const dueDate = dueDateInput.value.trim();
                 const priorityInput = document.querySelector('input[name="priorityInput"]:checked');
                 const priority = priorityInput ? Number(priorityInput.value) : 1;
-                if (!taskName) return;
-                if (!dueDate) return;
+                if (!taskName) {
+                    taskNameInput.style.borderColor = 'red';
+                    taskNameInput.placeholder = 'Required!'
+                } else {
+                    taskNameInput.style.borderColor = '#3a76cc';
+                }
+
+                if (!dueDate) {
+                    dueDateInput.style.borderColor = 'red';
+                    dueDateInput.style.color = 'red';
+                } else {
+                    dueDateInput.style.borderColor = '#3a76cc';
+                    dueDateInput.style.color = '#3a76cc';
+                }
+                if (!taskName || !dueDate) {
+                    return;
+                }
 
                 const docRef = await db
                     .collection("users")
