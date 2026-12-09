@@ -178,6 +178,7 @@
         let selectedTaskId = null;
         let latestTasks = [];
         let isDeleteMode = false;
+        let editingTask = null;
         let currentSort = { choice: "byName", order: "ascending" };
         const priorityLabels = {
             1: "!",
@@ -211,6 +212,8 @@
         let searchTasks = false;
         const searchBar = document.getElementById("searchBar");
         const searchButton = document.getElementById("searchButton");
+        const total = document.getElementById("total");
+        const thisWeek = document.getElementById("thisWeek");
 
 
         //FUNCTIONS
@@ -285,6 +288,7 @@
                     const priority2 = document.getElementById("priority2");
                     const priority3 = document.getElementById("priority3");
 
+                    editingTask = { id: doc.id, ...data };
                     editPopup.style.display = "flex";
 
                     taskNameInputEdit.value = data.taskName;
@@ -319,6 +323,7 @@
                                     dueDate: dueDate,
                                     priority: priority
                                 });
+                            editingTask = null;
                             editPopup.style.display = "none";
                         } catch (error) {
                             console.error("Firebase error:", error);
@@ -334,7 +339,6 @@
                 unsubscribeTasks();
             }
             let searchBarVal = searchBar.value;
-            let weekCount = "hi";
             const field = sortFieldMap[currentSort.choice] || "taskName";
             const direction = currentSort.order === "descending" ? "desc" : "asc";
 
@@ -400,8 +404,6 @@
 
                     );
             }
-            // console.log(taskCount);
-            
         }
 
         //LISTENERS
@@ -426,7 +428,6 @@
                 const cred = await auth.signInWithEmailAndPassword(
                     email.value.trim(), password.value);
                 const uid = cred.user.uid;
-                console.table(cred);
 
                 const userDoc = await db.collection("users").doc(uid).get();
 
@@ -441,6 +442,8 @@
             try {
                 auth.signOut();
                 console.log("User signed out");
+                total.textContent = "Total tasks: " + 0;
+                thisWeek.textContent = "Tasks this week: " + 0;
             } catch (error) {
                 console.error("Error signing out:", error);
             }
